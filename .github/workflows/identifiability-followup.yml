@@ -7,6 +7,7 @@ on:
       - scripts/identifiability_p2.mjs
       - scripts/identifiability_p1b.mjs
       - scripts/identifiability_p3.py
+      - scripts/identifiability_p4_metadata.py
       - .github/workflows/identifiability-followup.yml
   workflow_dispatch:
 permissions:
@@ -70,7 +71,7 @@ jobs:
           python-version: "3.11"
       - name: Install pinned external baseline
         run: |
-          python -m pip install numpy==1.26.4 scipy==1.13.1 six==1.16.0 tigramite==5.2.10.1
+          python -m pip install numpy==1.26.4 scipy==1.13.1 six==1.16.0 joblib==1.4.2 scikit-learn==1.5.2 threadpoolctl==3.5.0 tigramite==5.2.10.1
           python -m pip freeze
       - name: Run matched observational comparators
         env:
@@ -82,4 +83,20 @@ jobs:
         with:
           name: p3-${{ matrix.regime }}
           path: p3/
+          if-no-files-found: warn
+  external-resource-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch only public metadata with bounded requests
+        run: python scripts/identifiability_p4_metadata.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-metadata
+          path: p4/
           if-no-files-found: warn
