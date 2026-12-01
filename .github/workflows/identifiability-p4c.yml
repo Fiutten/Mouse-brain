@@ -1,0 +1,30 @@
+name: P4C external archive schema gate
+on:
+  push:
+    branches:
+      - research/identifiability-audit-20261201
+    paths:
+      - scripts/identifiability_p4c_schema.py
+      - .github/workflows/identifiability-p4c.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify and inspect public archive headers
+        run: python scripts/identifiability_p4c_schema.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4c-schema
+          path: p4c/schema.json
+          if-no-files-found: warn
