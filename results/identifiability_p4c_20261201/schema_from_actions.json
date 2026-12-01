@@ -1,0 +1,1853 @@
+{
+  "run_id": 46763844955,
+  "job_id": 143059176468,
+  "head": "8aca17758cf70ac0e29c486e9ca8e6c06fb2dd4b",
+  "scope": "header_only_no_response_values_no_pickle",
+  "lafosse": {
+    "download": {
+      "bytes": 186119703,
+      "md5": "70c3f4becfa1df05dd1f1d9412d5ddf0"
+    },
+    "npz": {
+      "fig2_cell_traces_exptID=220504-i4157.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            17,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            17,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            17,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig2_cell_traces_exptID=211110-i3487.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            16,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            16,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            16,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig2_cell_traces_exptID=211201-i3776.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            44,
+            58,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            44,
+            58,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            44,
+            58,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig3_cell_traces_multi-opto.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U6",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            3
+          ],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "opto_traces_lo.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            3
+          ],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "paired_traces_lo.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            3
+          ],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "opto_traces_hi.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            3
+          ],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "paired_traces_hi.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            3
+          ],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            3
+          ],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            3
+          ],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            3
+          ],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            3
+          ],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig2_cell_traces_exptID=210825-i3686.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            23,
+            49,
+            300
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            23,
+            49,
+            300
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            23,
+            49,
+            300
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig2_cell_traces_exptID=220413-i4018.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            23,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            23,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            23,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig3_cell_traces_multi-vis.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U6",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            6,
+            2,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            6,
+            1,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            6,
+            2,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            6
+          ],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            6
+          ],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            6
+          ],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            6
+          ],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig2_cell_traces_exptID=220503-i4158.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            17,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            17,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            17,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig2_cell_traces_exptID=220301-i4018.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            18,
+            50,
+            330
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            18,
+            50,
+            330
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            18,
+            50,
+            330
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig2_cell_traces_exptID=210819-i3487.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            21,
+            54,
+            300
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            21,
+            54,
+            300
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            21,
+            54,
+            300
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig2_cell_traces_exptID=211116-i3776.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            58,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            58,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            58,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig2_cell_traces_exptID=211205-i3996.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            55,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            55,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            55,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      },
+      "fig5_cell_data_variability.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "x_paired_act.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            96,
+            50
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "x_spont_act.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            96,
+            50
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "y_paired_act.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            96,
+            50
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "y_spont_act.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            96,
+            50
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "x_paired_sup.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            82,
+            50
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "x_spont_sup.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            82,
+            50
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "y_paired_sup.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            82,
+            50
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "y_spont_sup.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            82,
+            50
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        }
+      },
+      "fig2_cell_traces_exptID=211117-i3996.npz": {
+        "dtype.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "|O",
+          "fortran_order": false
+        },
+        "expt_ID.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<U12",
+          "fortran_order": false
+        },
+        "vis_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            72,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "opto_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            72,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "paired_traces.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [
+            72,
+            50,
+            360
+          ],
+          "descr": "<f8",
+          "fortran_order": false
+        },
+        "nOptoFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "optoFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "nVisFr.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        },
+        "visFrStart.npy": {
+          "version": [
+            1,
+            0
+          ],
+          "shape": [],
+          "descr": "<i8",
+          "fortran_order": false
+        }
+      }
+    },
+    "fig2_files": [
+      "fig2_cell_traces_exptID=210819-i3487.npz",
+      "fig2_cell_traces_exptID=210825-i3686.npz",
+      "fig2_cell_traces_exptID=211110-i3487.npz",
+      "fig2_cell_traces_exptID=211116-i3776.npz",
+      "fig2_cell_traces_exptID=211117-i3996.npz",
+      "fig2_cell_traces_exptID=211201-i3776.npz",
+      "fig2_cell_traces_exptID=211205-i3996.npz",
+      "fig2_cell_traces_exptID=220301-i4018.npz",
+      "fig2_cell_traces_exptID=220413-i4018.npz",
+      "fig2_cell_traces_exptID=220503-i4158.npz",
+      "fig2_cell_traces_exptID=220504-i4157.npz"
+    ],
+    "fig2_suffixes": {
+      "i3487": 2,
+      "i3686": 1,
+      "i3776": 2,
+      "i3996": 2,
+      "i4018": 2,
+      "i4158": 1,
+      "i4157": 1
+    }
+  },
+  "ribeiro": {
+    "download": {
+      "bytes": 36672246,
+      "md5": "15b4b5cefe26b120fc0481169d12d6eb"
+    },
+    "header": {
+      "version": [
+        1,
+        0
+      ],
+      "shape": [],
+      "descr": "|O",
+      "fortran_order": false
+    },
+    "object_dtype_blocked": true
+  },
+  "notebook_source": [
+    {
+      "notebook": "IO-fig3-multi-opto.ipynb",
+      "lines": [
+        {
+          "cell": 4,
+          "line": 1,
+          "source": "data = np.load(os.path.expanduser('./data/fig3_cell_traces_multi-opto.npz'), allow_pickle=True)"
+        },
+        {
+          "cell": 6,
+          "line": 13,
+          "source": "    v = vis_traces[iE].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 14,
+          "source": "    o_lo = opto_traces_lo[iE].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 15,
+          "source": "    p_lo = paired_traces_lo[iE].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 16,
+          "source": "    o_hi = opto_traces_hi[iE].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 17,
+          "source": "    p_hi = paired_traces_hi[iE].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 21,
+          "source": "    vis_stim = v[:, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 22,
+          "source": "    vis_base = v[:, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 24,
+          "source": "    opto_lo_stim = o_lo[:, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 25,
+          "source": "    opto_lo_base = o_lo[:, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 26,
+          "source": "    paired_lo_stim = p_lo[:, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 27,
+          "source": "    paired_lo_base = p_lo[:, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 29,
+          "source": "    opto_hi_stim = o_hi[:, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 30,
+          "source": "    opto_hi_base = o_hi[:, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 31,
+          "source": "    paired_hi_stim = p_hi[:, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 32,
+          "source": "    paired_hi_base = p_hi[:, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 35,
+          "source": "    vis_pts = np.vstack((paired_lo_base, paired_hi_base)).mean(axis=0)"
+        },
+        {
+          "cell": 8,
+          "line": 8,
+          "source": "ax.plot(paired_traces_lo[iE][iC].mean(axis=0), color='orange', ls='-', lw=0.5)"
+        },
+        {
+          "cell": 8,
+          "line": 9,
+          "source": "ax.plot(paired_traces_hi[iE][iC].mean(axis=0), color='orangered', ls='-', lw=0.5)"
+        },
+        {
+          "cell": 8,
+          "line": 10,
+          "source": "ax.plot(opto_traces_lo[iE][iC].mean(axis=0), color='orange', ls='-', lw=0.5, alpha=0.5)"
+        },
+        {
+          "cell": 8,
+          "line": 11,
+          "source": "ax.plot(opto_traces_hi[iE][iC].mean(axis=0), color='orangered', ls='-', lw=0.5, alpha=0.5)"
+        },
+        {
+          "cell": 16,
+          "line": 59,
+          "source": "ax.tick_params(axis='x', length=1, width=0.25)"
+        },
+        {
+          "cell": 16,
+          "line": 60,
+          "source": "ax.tick_params(axis='y', length=0, width=0)"
+        }
+      ]
+    },
+    {
+      "notebook": "IO-fig3-multi-vis.ipynb",
+      "lines": [
+        {
+          "cell": 4,
+          "line": 1,
+          "source": "data = np.load(os.path.expanduser('./data/fig3_cell_traces_multi-vis.npz'), allow_pickle=True)"
+        },
+        {
+          "cell": 6,
+          "line": 2,
+          "source": "v = vis_traces.mean(axis=2)"
+        },
+        {
+          "cell": 6,
+          "line": 3,
+          "source": "o = opto_traces.mean(axis=2)"
+        },
+        {
+          "cell": 6,
+          "line": 4,
+          "source": "p = paired_traces.mean(axis=2)"
+        },
+        {
+          "cell": 6,
+          "line": 9,
+          "source": "vis_stim = v[:, :, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=2)"
+        },
+        {
+          "cell": 6,
+          "line": 10,
+          "source": "vis_base = v[:, :, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=2)"
+        },
+        {
+          "cell": 6,
+          "line": 11,
+          "source": "opto_stim = o[:, :, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=2)"
+        },
+        {
+          "cell": 6,
+          "line": 12,
+          "source": "opto_base = o[:, :, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=2)"
+        },
+        {
+          "cell": 6,
+          "line": 13,
+          "source": "paired_stim = p[:, :, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=2)"
+        },
+        {
+          "cell": 6,
+          "line": 14,
+          "source": "paired_base = p[:, :, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=2)"
+        },
+        {
+          "cell": 8,
+          "line": 4,
+          "source": "p_act_avg = np.mean(paired_traces[iC, 0], axis=0)"
+        },
+        {
+          "cell": 8,
+          "line": 5,
+          "source": "p_act_sem = stats.sem(paired_traces[iC, 0], axis=0)"
+        },
+        {
+          "cell": 8,
+          "line": 6,
+          "source": "p_sup_avg = np.mean(paired_traces[iC, 1], axis=0)"
+        },
+        {
+          "cell": 8,
+          "line": 7,
+          "source": "p_sup_sem = stats.sem(paired_traces[iC, 1], axis=0)"
+        },
+        {
+          "cell": 8,
+          "line": 9,
+          "source": "o_avg = np.mean(opto_traces[iC, 0], axis=0)"
+        },
+        {
+          "cell": 8,
+          "line": 10,
+          "source": "o_sem = stats.sem(opto_traces[iC, 0], axis=0)"
+        },
+        {
+          "cell": 15,
+          "line": 11,
+          "source": "xmean = np.mean(np.asarray(visR), axis=0)"
+        },
+        {
+          "cell": 15,
+          "line": 12,
+          "source": "ymean = np.mean(np.asarray(optodiffR), axis=0)"
+        },
+        {
+          "cell": 15,
+          "line": 13,
+          "source": "xsem = stats.sem(np.asarray(visR), axis=0)"
+        },
+        {
+          "cell": 15,
+          "line": 14,
+          "source": "ysem = stats.sem(np.asarray(optodiffR), axis=0)"
+        }
+      ]
+    },
+    {
+      "notebook": "IO-fig5-variability.ipynb",
+      "lines": [
+        {
+          "cell": 4,
+          "line": 2,
+          "source": "data = np.load(os.path.expanduser('./data/fig5_cell_data_variability.npz'), allow_pickle=True)"
+        },
+        {
+          "cell": 20,
+          "line": 3,
+          "source": "xdata = x_paired_act.mean(axis=(1))"
+        },
+        {
+          "cell": 24,
+          "line": 3,
+          "source": "xdata = x_paired_sup.mean(axis=(1))"
+        },
+        {
+          "cell": 30,
+          "line": 8,
+          "source": "colors = act_cmap(np.linspace(0, 1, l_x_act.shape[0]))"
+        },
+        {
+          "cell": 30,
+          "line": 9,
+          "source": "shuffle_idx = np.random.permutation(a_(list(range(l_x_act.shape[0]))))"
+        },
+        {
+          "cell": 30,
+          "line": 13,
+          "source": "for iC in range(l_x_act.shape[0]):"
+        },
+        {
+          "cell": 31,
+          "line": 8,
+          "source": "colors = sup_cmap(np.linspace(0, 1, l_x_sup.shape[0]))"
+        },
+        {
+          "cell": 31,
+          "line": 9,
+          "source": "shuffle_idx = np.random.permutation(a_(list(range(l_x_sup.shape[0]))))"
+        },
+        {
+          "cell": 31,
+          "line": 13,
+          "source": "for iC in range(l_x_sup.shape[0]):"
+        }
+      ]
+    },
+    {
+      "notebook": "IO-fig2-fig4-attenuation-IO-fxn.ipynb",
+      "lines": [
+        {
+          "cell": 4,
+          "line": 16,
+          "source": "    data = np.load(os.path.expanduser(f'./data/fig2_cell_traces_exptID={expt}.npz'), allow_pickle=True)"
+        },
+        {
+          "cell": 6,
+          "line": 8,
+          "source": "    v = vis_traces[iE].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 9,
+          "source": "    o = opto_traces[iE].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 10,
+          "source": "    p = paired_traces[iE].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 14,
+          "source": "    vis_stim = v[:, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 15,
+          "source": "    vis_base = v[:, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 16,
+          "source": "    opto_stim = o[:, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 17,
+          "source": "    opto_base = o[:, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 18,
+          "source": "    paired_stim = p[:, optoFrStart[iE]:optoFrStart[iE] + nOptoFr[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 6,
+          "line": 19,
+          "source": "    paired_base = p[:, optoFrStart[iE] - nBaseFr:optoFrStart[iE]].mean(axis=1)"
+        },
+        {
+          "cell": 9,
+          "line": 5,
+          "source": "v = np.mean(vis_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 9,
+          "line": 6,
+          "source": "o = np.mean(opto_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 9,
+          "line": 7,
+          "source": "p = np.mean(paired_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 9,
+          "line": 8,
+          "source": "nFrTrial = v.shape[0]"
+        },
+        {
+          "cell": 9,
+          "line": 10,
+          "source": "v_sem = stats.sem(vis_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 9,
+          "line": 11,
+          "source": "o_sem = stats.sem(opto_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 9,
+          "line": 12,
+          "source": "p_sem = stats.sem(paired_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 13,
+          "line": 5,
+          "source": "v = np.mean(vis_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 13,
+          "line": 6,
+          "source": "o = np.mean(opto_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 13,
+          "line": 7,
+          "source": "p = np.mean(paired_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 13,
+          "line": 8,
+          "source": "nFrTrial = v.shape[0]"
+        },
+        {
+          "cell": 13,
+          "line": 10,
+          "source": "v_sem = stats.sem(vis_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 13,
+          "line": 11,
+          "source": "o_sem = stats.sem(opto_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 13,
+          "line": 12,
+          "source": "p_sem = stats.sem(paired_traces[iE][iC], axis=0)"
+        },
+        {
+          "cell": 19,
+          "line": 11,
+          "source": "xo_jit_sup = np.ones(yo_sup.shape) + np.random.uniform(low=-span, high=span, size=yo_sup.shape) + 0"
+        },
+        {
+          "cell": 19,
+          "line": 12,
+          "source": "xov_jit_sup = np.ones(yov_sup.shape) + np.random.uniform(low=-span, high=span, size=yov_sup.shape) + 1"
+        },
+        {
+          "cell": 19,
+          "line": 13,
+          "source": "xo_jit_act = np.ones(yo_act.shape) + np.random.uniform(low=-span, high=span, size=yo_act.shape) + 0"
+        },
+        {
+          "cell": 19,
+          "line": 14,
+          "source": "xov_jit_act = np.ones(yov_act.shape) + np.random.uniform(low=-span, high=span, size=yov_act.shape) + 1"
+        },
+        {
+          "cell": 19,
+          "line": 15,
+          "source": "xo_jit_hi = np.ones(yo_hi.shape) + np.random.uniform(low=-span, high=span, size=yo_hi.shape) + 0"
+        },
+        {
+          "cell": 19,
+          "line": 16,
+          "source": "xov_jit_hi = np.ones(yov_hi.shape) + np.random.uniform(low=-span, high=span, size=yov_hi.shape) + 1"
+        },
+        {
+          "cell": 21,
+          "line": 34,
+          "source": "    plow = np.percentile(bm, 100-(ci+ci_lim), axis=0)"
+        },
+        {
+          "cell": 21,
+          "line": 35,
+          "source": "    phigh = np.percentile(bm, (ci+ci_lim), axis=0)"
+        }
+      ]
+    }
+  ]
+}
