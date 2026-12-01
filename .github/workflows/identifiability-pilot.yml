@@ -1,31 +1,44 @@
-name: Research identifiability pilot
+name: Research identifiability pilots
 on:
   push:
     branches:
       - research/identifiability-audit-20261201
     paths:
       - scripts/identifiability_p0.mjs
+      - scripts/identifiability_p1a.mjs
       - results/identifiability_p0_20261201/pilot.json
+      - results/identifiability_p1a_20261201/pilot.json
       - .github/workflows/identifiability-pilot.yml
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  reproduce-p0:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pilot: p0
+            artifact: results/identifiability_p0_20261201/pilot.json
+          - pilot: p1a
+            artifact: results/identifiability_p1a_20261201/pilot.json
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Record runtime
         run: node --version
-      - name: Recompute all replicates and check frozen artifact
+      - name: Recompute and verify every replicate
+        env:
+          PILOT: ${{ matrix.pilot }}
+          EXPECTED: ${{ matrix.artifact }}
         run: |
-          node scripts/identifiability_p0.mjs > /tmp/p0.json
+          node "scripts/identifiability_${PILOT}.mjs" > /tmp/recomputed.json
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           import assert from 'node:assert/strict';
-          const actual=JSON.parse(fs.readFileSync('/tmp/p0.json','utf8'));
-          const expected=JSON.parse(fs.readFileSync('results/identifiability_p0_20261201/pilot.json','utf8'));
+          const actual=JSON.parse(fs.readFileSync('/tmp/recomputed.json','utf8'));
+          const expected=JSON.parse(fs.readFileSync(process.env.EXPECTED,'utf8'));
           function compare(a,b,path='root'){
             if(typeof a==='number' && typeof b==='number'){
               assert(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(b)),path);
