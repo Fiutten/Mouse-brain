@@ -1,0 +1,222 @@
+{
+  "run_id": 46626161240,
+  "source_commit": "6c21ea41e96bf1646f9a7293cf06f3444cd8ff0b",
+  "tigramite": "5.2.10.1",
+  "jobs": [
+    {
+      "job_id": 142568328841,
+      "summary": [
+        {
+          "regime": "indirect",
+          "view": "partial",
+          "n": 8,
+          "ols_positive": 0,
+          "lpcmci": {
+            "": 8
+          },
+          "pcmci_plus": {
+            "": 8
+          }
+        },
+        {
+          "regime": "indirect",
+          "view": "full",
+          "n": 8,
+          "ols_positive": 0,
+          "lpcmci": {
+            "": 8
+          },
+          "pcmci_plus": {
+            "": 8
+          }
+        }
+      ],
+      "errors": 0
+    },
+    {
+      "job_id": 142568328903,
+      "summary": [
+        {
+          "regime": "reverse",
+          "view": "partial",
+          "n": 8,
+          "ols_positive": 0,
+          "lpcmci": {
+            "": 8
+          },
+          "pcmci_plus": {
+            "": 8
+          }
+        },
+        {
+          "regime": "reverse",
+          "view": "full",
+          "n": 8,
+          "ols_positive": 0,
+          "lpcmci": {
+            "": 8
+          },
+          "pcmci_plus": {
+            "": 8
+          }
+        }
+      ],
+      "errors": 0
+    },
+    {
+      "job_id": 142568329011,
+      "summary": [
+        {
+          "regime": "direct",
+          "view": "partial",
+          "n": 8,
+          "ols_positive": 8,
+          "lpcmci": {
+            "-->": 7,
+            "o->": 1
+          },
+          "pcmci_plus": {
+            "-->": 8
+          }
+        },
+        {
+          "regime": "direct",
+          "view": "full",
+          "n": 8,
+          "ols_positive": 8,
+          "lpcmci": {
+            "-->": 7,
+            "o->": 1
+          },
+          "pcmci_plus": {
+            "-->": 8
+          }
+        }
+      ],
+      "errors": 0
+    },
+    {
+      "job_id": 142568329067,
+      "summary": [
+        {
+          "regime": "null",
+          "view": "partial",
+          "n": 8,
+          "ols_positive": 0,
+          "lpcmci": {
+            "": 8
+          },
+          "pcmci_plus": {
+            "": 8
+          }
+        },
+        {
+          "regime": "null",
+          "view": "full",
+          "n": 8,
+          "ols_positive": 0,
+          "lpcmci": {
+            "": 8
+          },
+          "pcmci_plus": {
+            "": 8
+          }
+        }
+      ],
+      "errors": 0
+    },
+    {
+      "job_id": 142568329085,
+      "summary": [
+        {
+          "regime": "direct_confounded",
+          "view": "partial",
+          "n": 8,
+          "ols_positive": 8,
+          "lpcmci": {
+            "-->": 7,
+            "o->": 1
+          },
+          "pcmci_plus": {
+            "-->": 8
+          }
+        },
+        {
+          "regime": "direct_confounded",
+          "view": "full",
+          "n": 8,
+          "ols_positive": 8,
+          "lpcmci": {
+            "-->": 8
+          },
+          "pcmci_plus": {
+            "-->": 8
+          }
+        }
+      ],
+      "errors": 0
+    },
+    {
+      "job_id": 142568329127,
+      "summary": [
+        {
+          "regime": "latent",
+          "view": "partial",
+          "n": 8,
+          "ols_positive": 8,
+          "lpcmci": {
+            "-->": 7,
+            "o->": 1
+          },
+          "pcmci_plus": {
+            "-->": 8
+          }
+        },
+        {
+          "regime": "latent",
+          "view": "full",
+          "n": 8,
+          "ols_positive": 2,
+          "lpcmci": {
+            "": 6,
+            "o->": 1,
+            "<->": 1
+          },
+          "pcmci_plus": {
+            "": 6,
+            "-->": 2
+          }
+        }
+      ],
+      "errors": 0
+    }
+  ],
+  "full_artifacts": [
+    {
+      "id": 15475585267,
+      "name": "p3-direct"
+    },
+    {
+      "id": 15475291977,
+      "name": "p3-latent"
+    },
+    {
+      "id": 15475257321,
+      "name": "p3-reverse"
+    },
+    {
+      "id": 15474728620,
+      "name": "p3-null"
+    },
+    {
+      "id": 15474172762,
+      "name": "p3-indirect"
+    },
+    {
+      "id": 15473564877,
+      "name": "p3-direct_confounded"
+    }
+  ],
+  "artifact_expiry": "2027-03-01T10:23:56Z",
+  "previous_failed_run": 46625878245
+}
