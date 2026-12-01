@@ -1,0 +1,549 @@
+{
+  "run_id": 46626711604,
+  "job_id": 142570246546,
+  "scope": "schema only; no neural response values",
+  "schema": {
+    "dandi": [
+      {
+        "path": "sub-521885/sub-521885_ses-20200709_behavior+ecephys.nwb",
+        "size": 312139546,
+        "root": [
+          "acquisition",
+          "analysis",
+          "file_create_date",
+          "general",
+          "identifier",
+          "intervals",
+          "processing",
+          "session_description",
+          "session_start_time",
+          "specifications",
+          "stimulus",
+          "timestamps_reference_time"
+        ],
+        "trials": {
+          "behavioral_epoch": {
+            "shape": [
+              360
+            ],
+            "dtype": "object"
+          },
+          "estim_current": {
+            "shape": [
+              360
+            ],
+            "dtype": "object"
+          },
+          "estim_target_depth": {
+            "shape": [
+              360
+            ],
+            "dtype": "object"
+          },
+          "estim_target_region": {
+            "shape": [
+              360
+            ],
+            "dtype": "object"
+          },
+          "id": {
+            "shape": [
+              360
+            ],
+            "dtype": "int32"
+          },
+          "is_running": {
+            "shape": [
+              360
+            ],
+            "dtype": "bool"
+          },
+          "is_valid": {
+            "shape": [
+              360
+            ],
+            "dtype": "bool"
+          },
+          "start_time": {
+            "shape": [
+              360
+            ],
+            "dtype": "float64"
+          },
+          "stimulus_description": {
+            "shape": [
+              360
+            ],
+            "dtype": "object"
+          },
+          "stimulus_type": {
+            "shape": [
+              360
+            ],
+            "dtype": "object"
+          },
+          "stop_time": {
+            "shape": [
+              360
+            ],
+            "dtype": "float64"
+          }
+        },
+        "trial_labels": {
+          "stimulus_type": {
+            "electrical": 360
+          },
+          "stimulus_description": {
+            "biphasic": 360
+          },
+          "behavioral_epoch": {
+            "awake": 180,
+            "isoflurane": 180
+          },
+          "is_valid": {
+            "True": 354,
+            "False": 6
+          },
+          "is_running": {
+            "False": 334,
+            "True": 26
+          },
+          "estim_target_region": {
+            "MOs": 360
+          }
+        },
+        "acquisition": {
+          "ElectricalSeriesEEG": {
+            "data": {
+              "shape": [
+                6217728,
+                30
+              ],
+              "dtype": "int16"
+            },
+            "electrodes": {
+              "shape": [
+                30
+              ],
+              "dtype": "int32"
+            },
+            "timestamps": {
+              "shape": [
+                6217728
+              ],
+              "dtype": "float64"
+            }
+          }
+        },
+        "bytes_transferred": 2809627
+      },
+      {
+        "path": "sub-551399/sub-551399_ses-20210128_behavior+ecephys.nwb",
+        "size": 11687836529,
+        "root": [
+          "acquisition",
+          "analysis",
+          "file_create_date",
+          "general",
+          "identifier",
+          "intervals",
+          "processing",
+          "session_description",
+          "session_start_time",
+          "specifications",
+          "stimulus",
+          "timestamps_reference_time",
+          "units"
+        ],
+        "trials": {
+          "behavioral_epoch": {
+            "shape": [
+              1440
+            ],
+            "dtype": "object"
+          },
+          "estim_current": {
+            "shape": [
+              1440
+            ],
+            "dtype": "object"
+          },
+          "estim_target_depth": {
+            "shape": [
+              1440
+            ],
+            "dtype": "object"
+          },
+          "estim_target_region": {
+            "shape": [
+              1440
+            ],
+            "dtype": "object"
+          },
+          "id": {
+            "shape": [
+              1440
+            ],
+            "dtype": "int32"
+          },
+          "is_running": {
+            "shape": [
+              1440
+            ],
+            "dtype": "bool"
+          },
+          "is_valid": {
+            "shape": [
+              1440
+            ],
+            "dtype": "bool"
+          },
+          "start_time": {
+            "shape": [
+              1440
+            ],
+            "dtype": "float64"
+          },
+          "stimulus_description": {
+            "shape": [
+              1440
+            ],
+            "dtype": "object"
+          },
+          "stimulus_type": {
+            "shape": [
+              1440
+            ],
+            "dtype": "object"
+          },
+          "stop_time": {
+            "shape": [
+              1440
+            ],
+            "dtype": "float64"
+          }
+        },
+        "trial_labels": {
+          "stimulus_type": {
+            "electrical": 1440
+          },
+          "stimulus_description": {
+            "biphasic": 1440
+          },
+          "behavioral_epoch": {
+            "awake": 360,
+            "isoflurane": 360,
+            "recovery": 720
+          },
+          "is_valid": {
+            "True": 1436,
+            "False": 4
+          },
+          "is_running": {
+            "False": 1340,
+            "True": 100
+          },
+          "estim_target_region": {
+            "MOs": 1440
+          }
+        },
+        "units": {
+          "amplitude_cutoff": {
+            "shape": [
+              593
+            ],
+            "dtype": "float64"
+          },
+          "electrode_group": {
+            "shape": [
+              593
+            ],
+            "dtype": "object"
+          },
+          "electrodes": {
+            "shape": [
+              593
+            ],
+            "dtype": "int64"
+          },
+          "electrodes_index": {
+            "shape": [
+              593
+            ],
+            "dtype": "uint16"
+          },
+          "id": {
+            "shape": [
+              593
+            ],
+            "dtype": "int32"
+          },
+          "isi_violations": {
+            "shape": [
+              593
+            ],
+            "dtype": "float64"
+          },
+          "location": {
+            "shape": [
+              593
+            ],
+            "dtype": "object"
+          },
+          "presence_ratio": {
+            "shape": [
+              593
+            ],
+            "dtype": "float64"
+          },
+          "spike_times": {
+            "shape": [
+              19228639
+            ],
+            "dtype": "float64"
+          },
+          "spike_times_index": {
+            "shape": [
+              593
+            ],
+            "dtype": "uint32"
+          },
+          "waveform_duration": {
+            "shape": [
+              593
+            ],
+            "dtype": "float64"
+          },
+          "waveform_mean": {
+            "shape": [
+              593,
+              82
+            ],
+            "dtype": "float64"
+          },
+          "x": {
+            "shape": [
+              593
+            ],
+            "dtype": "float64"
+          },
+          "y": {
+            "shape": [
+              593
+            ],
+            "dtype": "float64"
+          },
+          "z": {
+            "shape": [
+              593
+            ],
+            "dtype": "float64"
+          }
+        },
+        "unit_region_labels": {
+          "location": {
+            "VAL": 82,
+            "LD": 49,
+            "root": 2,
+            "fi": 2,
+            "SSp-ll": 120,
+            "ILA": 15,
+            "PL": 205,
+            "ACAd": 19,
+            "MOs": 99
+          }
+        },
+        "acquisition": {
+          "ElectricalSeriesEEG": {
+            "data": {
+              "shape": [
+                17173504,
+                30
+              ],
+              "dtype": "int16"
+            },
+            "electrodes": {
+              "shape": [
+                30
+              ],
+              "dtype": "int32"
+            },
+            "timestamps": {
+              "shape": [
+                17173504
+              ],
+              "dtype": "float64"
+            }
+          },
+          "LFPprobeB": {},
+          "LFPprobeF": {}
+        },
+        "bytes_transferred": 9845618
+      }
+    ],
+    "figshare": {
+      "file": "tmpOptoSharing.zip",
+      "size": 1501595640,
+      "file_id": 52456058,
+      "file_count": 99668,
+      "extensions": {
+        ".npy": 99444,
+        ".csv": 128,
+        ".pickle": 96
+      },
+      "examples": [
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/KernelPSTH_nSpikes.npy",
+          "size": 1984,
+          "compressed_size": 751
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/KernelPSTH_PSTH.npy",
+          "size": 3712128,
+          "compressed_size": 3435058
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/KernelPSTH_Ts.npy",
+          "size": 16128,
+          "compressed_size": 10171
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/SortedPeakChs.npy",
+          "size": 1984,
+          "compressed_size": 358
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/SortedUnits.npy",
+          "size": 1984,
+          "compressed_size": 522
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/SortedUnitsMetrics.csv",
+          "size": 103336,
+          "compressed_size": 37970
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/SortedUnitsMetrics.npy",
+          "size": 51782,
+          "compressed_size": 34152
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 0_ISI.npy",
+          "size": 5168,
+          "compressed_size": 3968
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 0_SpikeLatencies.npy",
+          "size": 5168,
+          "compressed_size": 4146
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 0_Trial.npy",
+          "size": 5168,
+          "compressed_size": 280
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 102_ISI.npy",
+          "size": 59072,
+          "compressed_size": 37726
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 102_SpikeLatencies.npy",
+          "size": 59072,
+          "compressed_size": 46233
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 102_Trial.npy",
+          "size": 59072,
+          "compressed_size": 501
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 104_ISI.npy",
+          "size": 18232,
+          "compressed_size": 13241
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 104_SpikeLatencies.npy",
+          "size": 18232,
+          "compressed_size": 14585
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 104_Trial.npy",
+          "size": 18232,
+          "compressed_size": 415
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 105_ISI.npy",
+          "size": 19488,
+          "compressed_size": 13867
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 105_SpikeLatencies.npy",
+          "size": 19488,
+          "compressed_size": 15456
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 105_Trial.npy",
+          "size": 19488,
+          "compressed_size": 415
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 106_ISI.npy",
+          "size": 2144,
+          "compressed_size": 1709
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 106_SpikeLatencies.npy",
+          "size": 2144,
+          "compressed_size": 1738
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 106_Trial.npy",
+          "size": 2144,
+          "compressed_size": 227
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 107_ISI.npy",
+          "size": 12968,
+          "compressed_size": 9049
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 107_SpikeLatencies.npy",
+          "size": 12968,
+          "compressed_size": 10122
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 107_Trial.npy",
+          "size": 12968,
+          "compressed_size": 400
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 109_ISI.npy",
+          "size": 7472,
+          "compressed_size": 5778
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 109_SpikeLatencies.npy",
+          "size": 7472,
+          "compressed_size": 5974
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 109_Trial.npy",
+          "size": 7472,
+          "compressed_size": 377
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 110_ISI.npy",
+          "size": 18504,
+          "compressed_size": 13684
+        },
+        {
+          "name": "tmpOptoSharing/mouse627041/estim_optoTH_2022-06-23_11-50-10/probeC/0_awake1000/estim-opto_biphasic_50_5_125/Units/Unit 110_SpikeLatencies.npy",
+          "size": 18504,
+          "compressed_size": 14841
+        }
+      ],
+      "bytes_transferred": 21006329
+    }
+  }
+}
