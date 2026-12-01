@@ -1,0 +1,85 @@
+name: Research follow-up reproducibility and baselines
+on:
+  push:
+    branches:
+      - research/identifiability-audit-20261201
+    paths:
+      - scripts/identifiability_p2.mjs
+      - scripts/identifiability_p1b.mjs
+      - scripts/identifiability_p3.py
+      - .github/workflows/identifiability-followup.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pilot: p2
+            folder: results/identifiability_p2_20261201
+          - pilot: p1b
+            folder: results/identifiability_p1b_20261201
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record runtime
+        run: node --version
+      - name: Recompute and verify every archived replicate
+        env:
+          PILOT: ${{ matrix.pilot }}
+          FOLDER: ${{ matrix.folder }}
+        run: |
+          node "scripts/identifiability_${PILOT}.mjs" > /tmp/recomputed.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const actual=JSON.parse(fs.readFileSync('/tmp/recomputed.json','utf8'));
+          const folder=process.env.FOLDER;
+          const expected=JSON.parse(fs.readFileSync(folder+'/summary.json','utf8'));
+          expected.rows=expected.design.regimes.flatMap(r=>JSON.parse(fs.readFileSync(folder+'/'+r+'.json','utf8')));
+          if(process.env.PILOT==='p1b')expected.comparisons=JSON.parse(fs.readFileSync(folder+'/comparisons.json','utf8'));
+          function compare(a,b,path='root'){
+            if(typeof a==='number' && typeof b==='number'){
+              assert(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(b)),path);
+            } else if(a!==null&&b!==null&&typeof a==='object'&&typeof b==='object'){
+              assert.deepEqual(Object.keys(a).sort(),Object.keys(b).sort(),path);
+              for(const k of Object.keys(a))compare(a[k],b[k],path+'.'+k);
+            } else assert.equal(a,b,path);
+          }
+          compare(actual,expected);
+          console.log('Reproduced '+actual.rows.length+' rows; all decisions and numerical summaries verified.');
+          JS
+  causal-comparator:
+    strategy:
+      fail-fast: false
+      matrix:
+        regime: [direct, indirect, latent, direct_confounded, reverse, "null"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned external baseline
+        run: |
+          python -m pip install numpy==1.26.4 scipy==1.13.1 six==1.16.0 tigramite==5.2.10.1
+          python -m pip freeze
+      - name: Run matched observational comparators
+        env:
+          REGIME: ${{ matrix.regime }}
+        run: |
+          python scripts/identifiability_p3.py --regime "$REGIME" --output "p3/$REGIME.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p3-${{ matrix.regime }}
+          path: p3/
+          if-no-files-found: warn
