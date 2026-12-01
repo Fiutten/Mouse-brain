@@ -1,0 +1,39 @@
+name: Research identifiability pilot
+on:
+  push:
+    branches:
+      - research/identifiability-audit-20261201
+    paths:
+      - scripts/identifiability_p0.mjs
+      - results/identifiability_p0_20261201/pilot.json
+      - .github/workflows/identifiability-pilot.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce-p0:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record runtime
+        run: node --version
+      - name: Recompute all replicates and check frozen artifact
+        run: |
+          node scripts/identifiability_p0.mjs > /tmp/p0.json
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const actual=JSON.parse(fs.readFileSync('/tmp/p0.json','utf8'));
+          const expected=JSON.parse(fs.readFileSync('results/identifiability_p0_20261201/pilot.json','utf8'));
+          function compare(a,b,path='root'){
+            if(typeof a==='number' && typeof b==='number'){
+              assert(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(b)),path);
+            } else if(a!==null&&b!==null&&typeof a==='object'&&typeof b==='object'){
+              assert.deepEqual(Object.keys(a),Object.keys(b),path);
+              for(const k of Object.keys(a))compare(a[k],b[k],path+'.'+k);
+            } else assert.equal(a,b,path);
+          }
+          compare(actual,expected);
+          console.log('Reproduced every row, decision and numerical summary (relative tolerance 1e-10).');
+          JS
