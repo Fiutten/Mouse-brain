@@ -15,12 +15,12 @@ from tigramite.pcmci import PCMCI
 REGIMES = ["direct", "indirect", "latent", "direct_confounded", "reverse", "null"]
 # Match P1A: rows are targets, columns are lag-one sources.
 def matrix(regime):
-    a = np.diag([.30,.30,.30,.65,.30])
-    a[4,3] = .80
+    a = np.diag([.25,.30,.30,.45,.20])
+    a[4,3] = .70
     if regime == "direct": a[2,0] = .50
-    if regime == "indirect": a[1,0] = .70; a[2,1] = .70
+    if regime == "indirect": a[1,0] = .55; a[2,1] = .55
     if regime in ("latent","direct_confounded"):
-        a[0,3] = .85; a[2,4] = .85
+        a[0,3] = .70; a[2,4] = .80
     if regime == "direct_confounded": a[2,0] = .35
     if regime == "reverse": a[0,2] = .50
     return a
@@ -43,11 +43,16 @@ def lag_test(data):
     se = float(np.std(slopes,ddof=1)/np.sqrt(len(slopes)))
     return {"mean":m,"se":se,"positive":bool(m-t.ppf(.975,len(slopes)-1)*se>0)}
 
+def finite_matrix(a):
+    # Preserve undefined diagnostics as JSON null, never silently zero them.
+    a=np.asarray(a,dtype=float)
+    return np.where(np.isfinite(a),a,None).tolist()
+
 def graph_result(r):
     g = r["graph"]
     return {"lag1_mark": str(g[0,2,1]), "lag2_mark": str(g[0,2,2]),
-            "graph":g.tolist(),"p_matrix":r["p_matrix"].tolist(),
-            "val_matrix":r["val_matrix"].tolist()}
+            "graph":g.tolist(),"p_matrix":finite_matrix(r["p_matrix"]),
+            "val_matrix":finite_matrix(r["val_matrix"])}
 
 def run(regimes):
     rows = []
