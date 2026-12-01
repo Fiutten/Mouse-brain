@@ -1,0 +1,101 @@
+{
+  "run_id": 46626161240,
+  "job_id": 142568328426,
+  "scope": "metadata only",
+  "metadata": {
+    "dandi_000458": {
+      "version": "0.230317.0039",
+      "n_assets": 24,
+      "n_nwb": 24,
+      "n_subject_path_labels": 23,
+      "subject_sessions": {
+        "sub-543393": 1,
+        "sub-543394": 1,
+        "sub-521887": 1,
+        "sub-521885": 1,
+        "sub-521886": 1,
+        "sub-569070": 1,
+        "sub-569069": 1,
+        "sub-569068": 1,
+        "sub-569072": 1,
+        "sub-569073": 2,
+        "sub-571619": 1,
+        "sub-546655": 1,
+        "sub-551399": 1,
+        "sub-551397": 1,
+        "sub-569062": 1,
+        "sub-569064": 1,
+        "sub-571620": 1,
+        "sub-575102": 1,
+        "sub-586466": 1,
+        "sub-590479": 1,
+        "sub-586468": 1,
+        "sub-590480": 1,
+        "sub-599017": 1
+      },
+      "size_bytes": 361482309556,
+      "smallest_nwb": [
+        {
+          "path": "sub-521885/sub-521885_ses-20200709_behavior+ecephys.nwb",
+          "size": 312139546,
+          "asset_id": "6ab37be4-adfe-4bea-a031-eb1a2b0782a8"
+        },
+        {
+          "path": "sub-521887/sub-521887_ses-20200730_behavior+ecephys.nwb",
+          "size": 428192135,
+          "asset_id": "ec27a42e-098f-418e-b5e6-1424d5bbdb90"
+        },
+        {
+          "path": "sub-521886/sub-521886_ses-20200716_behavior+ecephys.nwb",
+          "size": 504307581,
+          "asset_id": "d77558e6-1b16-49c2-9f61-885d63701331"
+        },
+        {
+          "path": "sub-543393/sub-543393_ses-20200820_behavior+ecephys.nwb",
+          "size": 527509576,
+          "asset_id": "73689194-02e4-40c5-9936-5c6ed7cfb99d"
+        },
+        {
+          "path": "sub-543394/sub-543394_ses-20200827_behavior+ecephys.nwb",
+          "size": 589190292,
+          "asset_id": "f00ff515-1833-4f4f-bd9e-9c7dbf353397"
+        }
+      ]
+    },
+    "figshare_28440311": {
+      "title": "Data Mouse Opto",
+      "version": 1,
+      "license": {
+        "value": 1,
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "files": [
+        {
+          "name": "tmpOptoSharing.zip",
+          "size": 1501595640,
+          "id": 52456058,
+          "downloadUrl": null
+        }
+      ]
+    },
+    "zenodo_4720013": {
+      "title": "Data set for \"Rapid suppression and sustained activation of distinct cortical regions for a delayed sensory-triggered motor response\"",
+      "license": {
+        "id": "cc-by-4.0"
+      },
+      "files": [
+        {
+          "key": "Esmaeili_data_code.zip",
+          "size": 54554997242,
+          "checksum": "md5:f3548abadc494aee29d1374d136f3951"
+        },
+        {
+          "key": "2021_Esmaeili_Tamura_Neuron.pdf",
+          "size": 14547965,
+          "checksum": "md5:bf7f32cddfee5ba3a3f084ef148a4562"
+        }
+      ]
+    }
+  }
+}
