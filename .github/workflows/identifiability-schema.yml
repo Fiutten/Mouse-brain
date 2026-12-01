@@ -1,0 +1,30 @@
+name: Bounded external resource schema audit
+on:
+  push:
+    branches:
+      - research/identifiability-audit-20261201
+    paths:
+      - scripts/identifiability_p4_schema.py
+      - .github/workflows/identifiability-schema.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install schema reader
+        run: python -m pip install numpy==1.26.4 h5py==3.12.1
+      - name: Inspect bounded public metadata and schema
+        run: python scripts/identifiability_p4_schema.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p4-schema
+          path: p4/
+          if-no-files-found: warn
