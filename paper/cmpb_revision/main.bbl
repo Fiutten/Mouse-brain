@@ -1,0 +1,458 @@
+\begin{thebibliography}{36}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Manual
+\bibitem[{{American Society of Mechanical Engineers}(2018)}]{asme2018vv40}
+\bibinfo{author}{{American Society of Mechanical Engineers}},
+  \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{Assessing Credibility of Computational Modeling
+  Through Verification and Validation: Application to Medical Devices}.
+\newblock \bibinfo{address}{New York, NY}.
+\newblock \bibinfo{note}{ASME V\&V 40-2018}.
+%Type = Article
+\bibitem[{Barker et~al.(2022)Barker, Chue~Hong, Katz, Lamprecht,
+  Martinez-Ortiz, Psomopoulos, Harrow, Castro, Gruenpeter, Martinez and
+  Honeyman}]{barker2022fair4rs}
+\bibinfo{author}{Barker, M.}, \bibinfo{author}{Chue~Hong, N.P.},
+  \bibinfo{author}{Katz, D.S.}, \bibinfo{author}{Lamprecht, A.L.},
+  \bibinfo{author}{Martinez-Ortiz, C.}, \bibinfo{author}{Psomopoulos, F.},
+  \bibinfo{author}{Harrow, J.}, \bibinfo{author}{Castro, L.J.},
+  \bibinfo{author}{Gruenpeter, M.}, \bibinfo{author}{Martinez, P.A.},
+  \bibinfo{author}{Honeyman, T.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Introducing the fair principles for research
+  software}.
+\newblock \bibinfo{journal}{Scientific Data} \bibinfo{volume}{9},
+  \bibinfo{pages}{622}.
+\newblock \DOIprefix\doi{10.1038/s41597-022-01710-x}.
+%Type = Article
+\bibitem[{Billeh et~al.(2020)Billeh, Cai, Gratiy, Dai, Iyer, Gouwens
+  et~al.}]{billeh2020v1}
+\bibinfo{author}{Billeh, Y.N.}, \bibinfo{author}{Cai, B.},
+  \bibinfo{author}{Gratiy, S.L.}, \bibinfo{author}{Dai, K.},
+  \bibinfo{author}{Iyer, R.}, \bibinfo{author}{Gouwens, N.W.}, et~al.,
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Systematic integration of structural and functional
+  data into multi-scale models of mouse primary visual cortex}.
+\newblock \bibinfo{journal}{Neuron} \bibinfo{volume}{106},
+  \bibinfo{pages}{388--403.e18}.
+\newblock \DOIprefix\doi{10.1016/j.neuron.2020.01.040}.
+%Type = Article
+\bibitem[{Bock et~al.(2011)Bock, Lee, Kerlin et~al.}]{bock2011network}
+\bibinfo{author}{Bock, D.D.}, \bibinfo{author}{Lee, W.C.A.},
+  \bibinfo{author}{Kerlin, A.M.}, et~al., \bibinfo{year}{2011}.
+\newblock \bibinfo{title}{Network anatomy and in vivo physiology of visual
+  cortical neurons}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{471},
+  \bibinfo{pages}{177--182}.
+\newblock \DOIprefix\doi{10.1038/nature09802}.
+%Type = Article
+\bibitem[{Braakman et~al.(2022)Braakman, Pathmanathan and
+  Moore}]{braakman2021systems}
+\bibinfo{author}{Braakman, S.}, \bibinfo{author}{Pathmanathan, P.},
+  \bibinfo{author}{Moore, H.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Evaluation framework for systems models}.
+\newblock \bibinfo{journal}{CPT: Pharmacometrics \& Systems Pharmacology}
+  \bibinfo{volume}{11}, \bibinfo{pages}{264--289}.
+\newblock \DOIprefix\doi{10.1002/psp4.12755}.
+%Type = Article
+\bibitem[{Dai et~al.(2020)Dai, Gratiy, Billeh, Xu, Cai, Cain, Rimehaug, Stasik,
+  Einevoll, Mihalas, Koch and Arkhipov}]{dai2020bmtk}
+\bibinfo{author}{Dai, K.}, \bibinfo{author}{Gratiy, S.L.},
+  \bibinfo{author}{Billeh, Y.N.}, \bibinfo{author}{Xu, R.},
+  \bibinfo{author}{Cai, B.}, \bibinfo{author}{Cain, N.},
+  \bibinfo{author}{Rimehaug, A.E.}, \bibinfo{author}{Stasik, A.J.},
+  \bibinfo{author}{Einevoll, G.T.}, \bibinfo{author}{Mihalas, S.},
+  \bibinfo{author}{Koch, C.}, \bibinfo{author}{Arkhipov, A.},
+  \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{{Brain Modeling ToolKit}: an open source software
+  suite for multiscale modeling of brain circuits}.
+\newblock \bibinfo{journal}{PLOS Computational Biology} \bibinfo{volume}{16},
+  \bibinfo{pages}{e1008386}.
+\newblock \DOIprefix\doi{10.1371/journal.pcbi.1008386}.
+%Type = Article
+\bibitem[{Ding et~al.(2025)Ding, Fahey, Papadopoulos et~al.}]{ding2025wiring}
+\bibinfo{author}{Ding, Z.}, \bibinfo{author}{Fahey, P.G.},
+  \bibinfo{author}{Papadopoulos, S.}, et~al., \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Functional connectomics reveals general wiring rule
+  in mouse visual cortex}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{640},
+  \bibinfo{pages}{459--469}.
+\newblock \DOIprefix\doi{10.1038/s41586-025-08840-3}.
+%Type = Article
+\bibitem[{Dorkenwald et~al.(2025)Dorkenwald, Schneider-Mizell, Brittain
+  et~al.}]{dorkenwald2025cave}
+\bibinfo{author}{Dorkenwald, S.}, \bibinfo{author}{Schneider-Mizell, C.M.},
+  \bibinfo{author}{Brittain, D.}, et~al., \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{{CAVE}: Connectome annotation versioning engine}.
+\newblock \bibinfo{journal}{Nature Methods} \bibinfo{volume}{22},
+  \bibinfo{pages}{1112--1120}.
+\newblock \DOIprefix\doi{10.1038/s41592-024-02426-z}.
+%Type = Article
+\bibitem[{Fitzpatrick and Stefan(2022)}]{fitzpatrick2022validation}
+\bibinfo{author}{Fitzpatrick, R.}, \bibinfo{author}{Stefan, M.I.},
+  \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Validation through collaboration: Encouraging team
+  efforts to ensure internal and external validity of computational models of
+  biochemical pathways}.
+\newblock \bibinfo{journal}{Neuroinformatics} \bibinfo{volume}{20},
+  \bibinfo{pages}{277--284}.
+\newblock \DOIprefix\doi{10.1007/s12021-022-09584-5}.
+%Type = Article
+\bibitem[{Fuller et~al.(2020)Fuller, Fan, Day and
+  Barlow}]{fuller2020digitaltwin}
+\bibinfo{author}{Fuller, A.}, \bibinfo{author}{Fan, Z.}, \bibinfo{author}{Day,
+  C.}, \bibinfo{author}{Barlow, C.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Digital twin: Enabling technologies, challenges and
+  open research}.
+\newblock \bibinfo{journal}{IEEE Access} \bibinfo{volume}{8},
+  \bibinfo{pages}{108952--108971}.
+\newblock \DOIprefix\doi{10.1109/ACCESS.2020.2998358}.
+%Type = Article
+\bibitem[{Gebru et~al.(2021)Gebru, Morgenstern, Vecchione, Vaughan, Wallach,
+  Daum\'e~III and Crawford}]{gebru2021datasheets}
+\bibinfo{author}{Gebru, T.}, \bibinfo{author}{Morgenstern, J.},
+  \bibinfo{author}{Vecchione, B.}, \bibinfo{author}{Vaughan, J.W.},
+  \bibinfo{author}{Wallach, H.}, \bibinfo{author}{Daum\'e~III, H.},
+  \bibinfo{author}{Crawford, K.}, \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Datasheets for datasets}.
+\newblock \bibinfo{journal}{Communications of the ACM} \bibinfo{volume}{64},
+  \bibinfo{pages}{86--92}.
+\newblock \DOIprefix\doi{10.1145/3458723}.
+%Type = Article
+\bibitem[{Jones et~al.(2020)Jones, Snider, Nassehi, Yon and
+  Hicks}]{jones2020digitaltwin}
+\bibinfo{author}{Jones, D.}, \bibinfo{author}{Snider, C.},
+  \bibinfo{author}{Nassehi, A.}, \bibinfo{author}{Yon, J.},
+  \bibinfo{author}{Hicks, B.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Characterising the digital twin: A systematic
+  literature review}.
+\newblock \bibinfo{journal}{CIRP Journal of Manufacturing Science and
+  Technology} \bibinfo{volume}{29}, \bibinfo{pages}{36--52}.
+\newblock \DOIprefix\doi{10.1016/j.cirpj.2020.02.002}.
+%Type = Article
+\bibitem[{Knox et~al.(2019)Knox, Harris, Graddis, Whitesell, Zeng, Harris,
+  Shea-Brown and Mihalas}]{knox2019connectome}
+\bibinfo{author}{Knox, J.E.}, \bibinfo{author}{Harris, K.D.},
+  \bibinfo{author}{Graddis, N.}, \bibinfo{author}{Whitesell, J.D.},
+  \bibinfo{author}{Zeng, H.}, \bibinfo{author}{Harris, J.A.},
+  \bibinfo{author}{Shea-Brown, E.}, \bibinfo{author}{Mihalas, S.},
+  \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{High-resolution data-driven model of the mouse
+  connectome}.
+\newblock \bibinfo{journal}{Network Neuroscience} \bibinfo{volume}{3},
+  \bibinfo{pages}{217--236}.
+\newblock \DOIprefix\doi{10.1162/netn_a_00066}.
+%Type = Article
+\bibitem[{Liscai et~al.(2025)Liscai, Luconi, Marin~Vargas and
+  Sanzeni}]{liscai2025population}
+\bibinfo{author}{Liscai, D.}, \bibinfo{author}{Luconi, E.},
+  \bibinfo{author}{Marin~Vargas, A.}, \bibinfo{author}{Sanzeni, A.},
+  \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Beyond single neurons: population response geometry
+  in digital twins of mouse visual cortex}.
+\newblock \bibinfo{journal}{Journal of Statistical Mechanics: Theory and
+  Experiment} \bibinfo{volume}{2025}, \bibinfo{pages}{094003}.
+\newblock \DOIprefix\doi{10.1088/1742-5468/adde43}.
+%Type = Article
+\bibitem[{Melozzi et~al.(2017)Melozzi, Woodman, Jirsa and
+  Bernard}]{melozzi2017virtualmouse}
+\bibinfo{author}{Melozzi, F.}, \bibinfo{author}{Woodman, M.M.},
+  \bibinfo{author}{Jirsa, V.K.}, \bibinfo{author}{Bernard, C.},
+  \bibinfo{year}{2017}.
+\newblock \bibinfo{title}{The {Virtual Mouse Brain}: A computational
+  neuroinformatics platform to study whole mouse brain dynamics}.
+\newblock \bibinfo{journal}{eNeuro} \bibinfo{volume}{4},
+  \bibinfo{pages}{ENEURO.0111--17.2017}.
+\newblock \DOIprefix\doi{10.1523/ENEURO.0111-17.2017}.
+%Type = Inproceedings
+\bibitem[{Mitchell et~al.(2019)Mitchell, Wu, Zaldivar, Barnes, Vasserman,
+  Hutchinson, Spitzer, Raji and Gebru}]{mitchell2019modelcards}
+\bibinfo{author}{Mitchell, M.}, \bibinfo{author}{Wu, S.},
+  \bibinfo{author}{Zaldivar, A.}, \bibinfo{author}{Barnes, P.},
+  \bibinfo{author}{Vasserman, L.}, \bibinfo{author}{Hutchinson, B.},
+  \bibinfo{author}{Spitzer, E.}, \bibinfo{author}{Raji, I.D.},
+  \bibinfo{author}{Gebru, T.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Model cards for model reporting}, in:
+  \bibinfo{booktitle}{Proceedings of the Conference on Fairness,
+  Accountability, and Transparency}, pp. \bibinfo{pages}{220--229}.
+\newblock \DOIprefix\doi{10.1145/3287560.3287596}.
+%Type = Book
+\bibitem[{Oberkampf and Roy(2010)}]{oberkampf2010verification}
+\bibinfo{author}{Oberkampf, W.L.}, \bibinfo{author}{Roy, C.J.},
+  \bibinfo{year}{2010}.
+\newblock \bibinfo{title}{Verification and Validation in Scientific Computing}.
+\newblock \bibinfo{publisher}{Cambridge University Press}.
+\newblock \DOIprefix\doi{10.1017/CBO9780511760396}.
+%Type = Article
+\bibitem[{Oh et~al.(2014)Oh, Harris, Ng, Winslow, Cain, Mihalas
+  et~al.}]{oh2014mesoscale}
+\bibinfo{author}{Oh, S.W.}, \bibinfo{author}{Harris, J.A.},
+  \bibinfo{author}{Ng, L.}, \bibinfo{author}{Winslow, B.},
+  \bibinfo{author}{Cain, N.}, \bibinfo{author}{Mihalas, S.}, et~al.,
+  \bibinfo{year}{2014}.
+\newblock \bibinfo{title}{A mesoscale connectome of the mouse brain}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{508},
+  \bibinfo{pages}{207--214}.
+\newblock \DOIprefix\doi{10.1038/nature13186}.
+%Type = Article
+\bibitem[{Patel et~al.(2023)}]{patel2023fairbiors}
+\bibinfo{author}{Patel, B.}, et~al., \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Making biomedical research software {FAIR}:
+  actionable step-by-step guidelines with a user-support tool}.
+\newblock \bibinfo{journal}{Scientific Data} \bibinfo{volume}{10},
+  \bibinfo{pages}{557}.
+\newblock \DOIprefix\doi{10.1038/s41597-023-02463-x}.
+%Type = Article
+\bibitem[{Pineau et~al.(2021)Pineau, Vincent-Lamarre, Sinha, Larivi\`ere,
+  Beygelzimer, d'Alch\'e Buc, Fox and Larochelle}]{pineau2021reproducibility}
+\bibinfo{author}{Pineau, J.}, \bibinfo{author}{Vincent-Lamarre, P.},
+  \bibinfo{author}{Sinha, K.}, \bibinfo{author}{Larivi\`ere, V.},
+  \bibinfo{author}{Beygelzimer, A.}, \bibinfo{author}{d'Alch\'e Buc, F.},
+  \bibinfo{author}{Fox, E.}, \bibinfo{author}{Larochelle, H.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Improving reproducibility in machine learning
+  research: A report from the {NeurIPS} 2019 reproducibility program}.
+\newblock \bibinfo{journal}{Journal of Machine Learning Research}
+  \bibinfo{volume}{22}, \bibinfo{pages}{1--20}.
+%Type = Article
+\bibitem[{Rasheed et~al.(2020)Rasheed, San and
+  Kvamsdal}]{rasheed2020digitaltwin}
+\bibinfo{author}{Rasheed, A.}, \bibinfo{author}{San, O.},
+  \bibinfo{author}{Kvamsdal, T.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{Digital twin: Values, challenges and enablers from a
+  modeling perspective}.
+\newblock \bibinfo{journal}{IEEE Access} \bibinfo{volume}{8},
+  \bibinfo{pages}{21980--22012}.
+\newblock \DOIprefix\doi{10.1109/ACCESS.2020.2970143}.
+%Type = Article
+\bibitem[{Riedmaier et~al.(2021)Riedmaier, Danquah, Schick and
+  Diermeyer}]{riedmaier2021vvuq}
+\bibinfo{author}{Riedmaier, S.}, \bibinfo{author}{Danquah, B.},
+  \bibinfo{author}{Schick, B.}, \bibinfo{author}{Diermeyer, F.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Unified framework and survey for model verification,
+  validation and uncertainty quantification}.
+\newblock \bibinfo{journal}{Archives of Computational Methods in Engineering}
+  \bibinfo{volume}{28}, \bibinfo{pages}{2655--2688}.
+\newblock \DOIprefix\doi{10.1007/s11831-020-09473-7}.
+%Type = Article
+\bibitem[{Sanz~Leon et~al.(2013)Sanz~Leon, Knock, Woodman, Domide, Mersmann,
+  McIntosh and Jirsa}]{tvb2013}
+\bibinfo{author}{Sanz~Leon, P.}, \bibinfo{author}{Knock, S.A.},
+  \bibinfo{author}{Woodman, M.M.}, \bibinfo{author}{Domide, L.},
+  \bibinfo{author}{Mersmann, J.}, \bibinfo{author}{McIntosh, A.R.},
+  \bibinfo{author}{Jirsa, V.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{The {Virtual Brain}: a simulator of primate brain
+  network dynamics}.
+\newblock \bibinfo{journal}{Frontiers in Neuroinformatics} \bibinfo{volume}{7},
+  \bibinfo{pages}{10}.
+\newblock \DOIprefix\doi{10.3389/fninf.2013.00010}.
+%Type = Inproceedings
+\bibitem[{Sargent(2013)}]{sargent2013verification}
+\bibinfo{author}{Sargent, R.G.}, \bibinfo{year}{2013}.
+\newblock \bibinfo{title}{Verification and validation of simulation models},
+  in: \bibinfo{booktitle}{Proceedings of the 2013 Winter Simulation
+  Conference}, pp. \bibinfo{pages}{321--327}.
+%Type = Article
+\bibitem[{Sauro et~al.(2026)}]{sauro2026cure}
+\bibinfo{author}{Sauro, H.M.}, et~al., \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{From {FAIR} to {CURE}: guidelines for computational
+  models of biological systems}.
+\newblock \bibinfo{journal}{npj Systems Biology and Applications}
+  \bibinfo{volume}{12}, \bibinfo{pages}{77}.
+\newblock \DOIprefix\doi{10.1038/s41540-026-00651-0}.
+%Type = Article
+\bibitem[{Shao et~al.(2023)Shao, Hightower and Schindel}]{shao2022credibility}
+\bibinfo{author}{Shao, G.}, \bibinfo{author}{Hightower, J.},
+  \bibinfo{author}{Schindel, W.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Credibility consideration for digital twins in
+  manufacturing}.
+\newblock \bibinfo{journal}{Manufacturing Letters} \bibinfo{volume}{35},
+  \bibinfo{pages}{24--28}.
+\newblock \DOIprefix\doi{10.1016/j.mfglet.2022.11.009}.
+%Type = Article
+\bibitem[{Siegle et~al.(2021)Siegle, Jia, Durand, Gale, Bennett, Graddis,
+  Heller, Ramirez, Choi, Luviano, Groblewski, Ahmed, Arkhipov, Bernard, Billeh,
+  Brown, Buice, Cain, Caldejon, Casal, Cho, Chvilicek, Cox, Dai, Denman,
+  de~Vries, Dietzman, Esposito, Farrell, Feng, Galbraith, Garrett, Gelfand,
+  Hancock, Harris, Howard, Hu, Hytnen, Iyer, Jessett, Johnson, Kato, Kiggins,
+  Lambert, Lecoq, Ledochowitsch, Lee, Leon, Li, Liang, Long, Mace, Melchior,
+  Millman, Mollenkopf, Nayan, Ng, Ngo, Nguyen, Nicovich, North, Ocker,
+  Ollerenshaw, Oliver, Pachitariu, Perkins, Reding, Reid, Robertson,
+  Ronellenfitch, Seid, Slaughterbeck, Stoecklin, Sullivan, Sutton, Swapp,
+  Thompson, Turner, Wakeman, Whitesell, Williams, Williford, Young, Zeng,
+  Naylor, Phillips, Reid, Mihalas, Olsen and Koch}]{siegle2021survey}
+\bibinfo{author}{Siegle, J.H.}, \bibinfo{author}{Jia, X.},
+  \bibinfo{author}{Durand, S.}, \bibinfo{author}{Gale, S.},
+  \bibinfo{author}{Bennett, C.}, \bibinfo{author}{Graddis, N.},
+  \bibinfo{author}{Heller, G.}, \bibinfo{author}{Ramirez, T.K.},
+  \bibinfo{author}{Choi, H.}, \bibinfo{author}{Luviano, J.A.},
+  \bibinfo{author}{Groblewski, P.A.}, \bibinfo{author}{Ahmed, R.},
+  \bibinfo{author}{Arkhipov, A.}, \bibinfo{author}{Bernard, A.},
+  \bibinfo{author}{Billeh, Y.N.}, \bibinfo{author}{Brown, D.},
+  \bibinfo{author}{Buice, M.A.}, \bibinfo{author}{Cain, N.},
+  \bibinfo{author}{Caldejon, S.}, \bibinfo{author}{Casal, L.},
+  \bibinfo{author}{Cho, A.}, \bibinfo{author}{Chvilicek, M.},
+  \bibinfo{author}{Cox, T.C.}, \bibinfo{author}{Dai, K.},
+  \bibinfo{author}{Denman, D.J.}, \bibinfo{author}{de~Vries, S.E.J.},
+  \bibinfo{author}{Dietzman, R.}, \bibinfo{author}{Esposito, L.},
+  \bibinfo{author}{Farrell, C.}, \bibinfo{author}{Feng, D.},
+  \bibinfo{author}{Galbraith, J.}, \bibinfo{author}{Garrett, M.},
+  \bibinfo{author}{Gelfand, E.C.}, \bibinfo{author}{Hancock, N.},
+  \bibinfo{author}{Harris, J.A.}, \bibinfo{author}{Howard, R.},
+  \bibinfo{author}{Hu, B.}, \bibinfo{author}{Hytnen, R.},
+  \bibinfo{author}{Iyer, R.}, \bibinfo{author}{Jessett, E.},
+  \bibinfo{author}{Johnson, K.}, \bibinfo{author}{Kato, I.},
+  \bibinfo{author}{Kiggins, J.}, \bibinfo{author}{Lambert, S.},
+  \bibinfo{author}{Lecoq, J.}, \bibinfo{author}{Ledochowitsch, P.},
+  \bibinfo{author}{Lee, J.H.}, \bibinfo{author}{Leon, A.}, \bibinfo{author}{Li,
+  Y.}, \bibinfo{author}{Liang, E.}, \bibinfo{author}{Long, F.},
+  \bibinfo{author}{Mace, K.}, \bibinfo{author}{Melchior, J.},
+  \bibinfo{author}{Millman, D.}, \bibinfo{author}{Mollenkopf, T.},
+  \bibinfo{author}{Nayan, C.}, \bibinfo{author}{Ng, L.}, \bibinfo{author}{Ngo,
+  K.}, \bibinfo{author}{Nguyen, T.}, \bibinfo{author}{Nicovich, P.R.},
+  \bibinfo{author}{North, K.}, \bibinfo{author}{Ocker, G.K.},
+  \bibinfo{author}{Ollerenshaw, D.}, \bibinfo{author}{Oliver, M.},
+  \bibinfo{author}{Pachitariu, M.}, \bibinfo{author}{Perkins, J.},
+  \bibinfo{author}{Reding, M.}, \bibinfo{author}{Reid, D.},
+  \bibinfo{author}{Robertson, M.}, \bibinfo{author}{Ronellenfitch, K.},
+  \bibinfo{author}{Seid, S.}, \bibinfo{author}{Slaughterbeck, C.},
+  \bibinfo{author}{Stoecklin, M.}, \bibinfo{author}{Sullivan, D.},
+  \bibinfo{author}{Sutton, B.}, \bibinfo{author}{Swapp, J.},
+  \bibinfo{author}{Thompson, C.}, \bibinfo{author}{Turner, K.},
+  \bibinfo{author}{Wakeman, W.}, \bibinfo{author}{Whitesell, J.D.},
+  \bibinfo{author}{Williams, D.}, \bibinfo{author}{Williford, A.},
+  \bibinfo{author}{Young, R.}, \bibinfo{author}{Zeng, H.},
+  \bibinfo{author}{Naylor, S.}, \bibinfo{author}{Phillips, J.W.},
+  \bibinfo{author}{Reid, R.C.}, \bibinfo{author}{Mihalas, S.},
+  \bibinfo{author}{Olsen, S.R.}, \bibinfo{author}{Koch, C.},
+  \bibinfo{year}{2021}.
+\newblock \bibinfo{title}{Survey of spiking in the mouse visual system reveals
+  functional hierarchy}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{592},
+  \bibinfo{pages}{86--92}.
+\newblock \DOIprefix\doi{10.1038/s41586-020-03171-x}.
+%Type = Article
+\bibitem[{{The MICrONS Consortium}(2025)}]{bae2025microns}
+\bibinfo{author}{{The MICrONS Consortium}}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Functional connectomics spanning multiple areas of
+  mouse visual cortex}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{640},
+  \bibinfo{pages}{435--447}.
+\newblock \DOIprefix\doi{10.1038/s41586-025-08790-w}.
+%Type = Article
+\bibitem[{Tohka et~al.(2016)Tohka, Bellec, Grova and
+  Reilhac}]{tohka2016validation}
+\bibinfo{author}{Tohka, J.}, \bibinfo{author}{Bellec, P.},
+  \bibinfo{author}{Grova, C.}, \bibinfo{author}{Reilhac, A.},
+  \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Simulation and validation in brain image analysis}.
+\newblock \bibinfo{journal}{Computational Intelligence and Neuroscience}
+  \bibinfo{volume}{2016}, \bibinfo{pages}{1041058}.
+\newblock \DOIprefix\doi{10.1155/2016/1041058}.
+%Type = Article
+\bibitem[{Turishcheva et~al.(2023)Turishcheva, Fahey, Hansel, Froebe, Ponder,
+  Vystr\v{c}ilov\'a, Willeke, Bashiri, Wang, Ding, Tolias, Sinz and
+  Ecker}]{turishcheva2023dynamic}
+\bibinfo{author}{Turishcheva, P.}, \bibinfo{author}{Fahey, P.G.},
+  \bibinfo{author}{Hansel, L.}, \bibinfo{author}{Froebe, R.},
+  \bibinfo{author}{Ponder, K.}, \bibinfo{author}{Vystr\v{c}ilov\'a, M.},
+  \bibinfo{author}{Willeke, K.F.}, \bibinfo{author}{Bashiri, M.},
+  \bibinfo{author}{Wang, E.}, \bibinfo{author}{Ding, Z.},
+  \bibinfo{author}{Tolias, A.S.}, \bibinfo{author}{Sinz, F.H.},
+  \bibinfo{author}{Ecker, A.S.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{The {Dynamic Sensorium} competition for predicting
+  large-scale mouse visual cortex activity from videos}.
+\newblock \bibinfo{journal}{arXiv} \DOIprefix\doi{10.48550/arXiv.2305.19654},
+  \href{http://arxiv.org/abs/2305.19654}{\tt arXiv:2305.19654}.
+%Type = Article
+\bibitem[{Turishcheva et~al.(2024)Turishcheva, Fahey, Vystr\v{c}ilov\'a,
+  Hansel, Froebe, Ponder, Qiu, Willeke, Bashiri, Baikulov, Zhu, Ma, Yu, Huang,
+  Li, De~Wulf, Kudryashova, Hennig, Rochefort, Onken, Wang, Ding, Tolias, Sinz
+  and Ecker}]{turishcheva2024retrospective}
+\bibinfo{author}{Turishcheva, P.}, \bibinfo{author}{Fahey, P.G.},
+  \bibinfo{author}{Vystr\v{c}ilov\'a, M.}, \bibinfo{author}{Hansel, L.},
+  \bibinfo{author}{Froebe, R.}, \bibinfo{author}{Ponder, K.},
+  \bibinfo{author}{Qiu, Y.}, \bibinfo{author}{Willeke, K.F.},
+  \bibinfo{author}{Bashiri, M.}, \bibinfo{author}{Baikulov, R.},
+  \bibinfo{author}{Zhu, Y.}, \bibinfo{author}{Ma, L.}, \bibinfo{author}{Yu,
+  S.}, \bibinfo{author}{Huang, T.}, \bibinfo{author}{Li, B.M.},
+  \bibinfo{author}{De~Wulf, W.}, \bibinfo{author}{Kudryashova, N.},
+  \bibinfo{author}{Hennig, M.H.}, \bibinfo{author}{Rochefort, N.L.},
+  \bibinfo{author}{Onken, A.}, \bibinfo{author}{Wang, E.},
+  \bibinfo{author}{Ding, Z.}, \bibinfo{author}{Tolias, A.S.},
+  \bibinfo{author}{Sinz, F.H.}, \bibinfo{author}{Ecker, A.S.},
+  \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Retrospective for the {Dynamic Sensorium Competition}
+  for predicting large-scale mouse primary visual cortex activity from videos}.
+\newblock \bibinfo{journal}{arXiv} \DOIprefix\doi{10.48550/arXiv.2407.09100},
+  \href{http://arxiv.org/abs/2407.09100}{\tt arXiv:2407.09100}.
+%Type = Article
+\bibitem[{Wang et~al.(2025)}]{wang2025foundation}
+\bibinfo{author}{Wang, E.Y.}, et~al., \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Foundation model of neural activity predicts response
+  to new stimulus types}.
+\newblock \bibinfo{journal}{Nature} \bibinfo{volume}{640},
+  \bibinfo{pages}{470--477}.
+\newblock \DOIprefix\doi{10.1038/s41586-025-08829-y}.
+%Type = Article
+\bibitem[{Wang et~al.(2020)Wang, Ding, Li, Royall et~al.}]{wang2020ccf}
+\bibinfo{author}{Wang, Q.}, \bibinfo{author}{Ding, S.L.}, \bibinfo{author}{Li,
+  Y.}, \bibinfo{author}{Royall, J.}, et~al., \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{The {Allen Mouse Brain Common Coordinate Framework}:
+  A 3d reference atlas}.
+\newblock \bibinfo{journal}{Cell} \bibinfo{volume}{181},
+  \bibinfo{pages}{936--953.e20}.
+\newblock \DOIprefix\doi{10.1016/j.cell.2020.04.007}.
+%Type = Article
+\bibitem[{Wilkinson et~al.(2016)Wilkinson, Dumontier, Aalbersberg, Appleton,
+  Axton, Baak, Blomberg, Boiten, da~Silva~Santos, Bourne
+  et~al.}]{wilkinson2016fair}
+\bibinfo{author}{Wilkinson, M.D.}, \bibinfo{author}{Dumontier, M.},
+  \bibinfo{author}{Aalbersberg, I.J.}, \bibinfo{author}{Appleton, G.},
+  \bibinfo{author}{Axton, M.}, \bibinfo{author}{Baak, A.},
+  \bibinfo{author}{Blomberg, N.}, \bibinfo{author}{Boiten, J.W.},
+  \bibinfo{author}{da~Silva~Santos, L.B.}, \bibinfo{author}{Bourne, P.E.},
+  et~al., \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{The {FAIR} guiding principles for scientific data
+  management and stewardship}.
+\newblock \bibinfo{journal}{Scientific Data} \bibinfo{volume}{3},
+  \bibinfo{pages}{160018}.
+\newblock \DOIprefix\doi{10.1038/sdata.2016.18}.
+%Type = Inproceedings
+\bibitem[{Willeke et~al.(2023)Willeke, Fahey, Bashiri, Hansel, Blessing, Lurz,
+  Burg, Cadena, Ding, Ponder et~al.}]{willeke2023retrospective}
+\bibinfo{author}{Willeke, K.F.}, \bibinfo{author}{Fahey, P.G.},
+  \bibinfo{author}{Bashiri, M.}, \bibinfo{author}{Hansel, L.},
+  \bibinfo{author}{Blessing, C.}, \bibinfo{author}{Lurz, K.K.},
+  \bibinfo{author}{Burg, M.F.}, \bibinfo{author}{Cadena, S.A.},
+  \bibinfo{author}{Ding, Z.}, \bibinfo{author}{Ponder, K.}, et~al.,
+  \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Retrospective on the sensorium 2022 competition}, in:
+  \bibinfo{booktitle}{NeurIPS 2022 Competition Track},
+  \bibinfo{organization}{PMLR}. pp. \bibinfo{pages}{314--333}.
+%Type = Article
+\bibitem[{Xiong et~al.(2023)Xiong, Chu, Fan, Song, Zhang, Ma, Zheng, Zhang,
+  Zhengyi and Jiang}]{xiong2023dtb}
+\bibinfo{author}{Xiong, H.}, \bibinfo{author}{Chu, C.}, \bibinfo{author}{Fan,
+  L.}, \bibinfo{author}{Song, M.}, \bibinfo{author}{Zhang, J.},
+  \bibinfo{author}{Ma, Y.}, \bibinfo{author}{Zheng, R.},
+  \bibinfo{author}{Zhang, J.}, \bibinfo{author}{Zhengyi, Y.},
+  \bibinfo{author}{Jiang, T.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{The {Digital Twin Brain}: A bridge between biological
+  and artificial intelligence}.
+\newblock \bibinfo{journal}{Intelligent Computing} \bibinfo{volume}{2},
+  \bibinfo{pages}{0055}.
+\newblock \DOIprefix\doi{10.34133/icomputing.0055}.
+
+\end{thebibliography}

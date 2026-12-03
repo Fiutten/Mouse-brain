@@ -1,0 +1,117 @@
+{
+  "main.tex": {
+    "sha256": "0f149f136eaf6a14d3a41963859ebb5f68ab09a338e904c114581b577965868d",
+    "git_blob_sha1": "4848bf958db6d8ccee026230a55e91e79d425bfe",
+    "bytes": 111983
+  },
+  "references.bib": {
+    "sha256": "3d27b7e23e239206aa9bb6909be2bac8896ede937e48e5af5fbfa300f5219b34",
+    "git_blob_sha1": "17f040c099ddadbe8a00676279c52f5fef6dce8a",
+    "bytes": 15375
+  },
+  "main.bbl": {
+    "sha256": "edcf29b25f40da6118cca56d61c52934a41d4531bfa7db9b909f25195f59c615",
+    "git_blob_sha1": "9a6921bc37f9527885745073e929c4a4af3751a3",
+    "bytes": 24827
+  },
+  "cas-common.sty": {
+    "sha256": "ff532e2b9756215e5e4a2d0c9455719de4f96afe1ec21665f22fce8e18d40cba",
+    "git_blob_sha1": "bd50bade0432b112cdaa5a3d97f0678d1b0c7d20",
+    "bytes": 76746
+  },
+  "cas-sc.cls": {
+    "sha256": "0f3956bb9ed4f1e62e62493213bc1d9b45fcd7130e1c3d9a78dc451d0cd0ecf3",
+    "git_blob_sha1": "ea905fb97fb17efcaed794d36f6533e4ed8404c1",
+    "bytes": 4407
+  },
+  "cas-model2-names.bst": {
+    "sha256": "6f6204eb7670d762042ab363c2d05cf87196052bfbdf6dbee51a1327a8ce479a",
+    "git_blob_sha1": "726b5f6acf7b6b88096d07d84e3346cddf30253a",
+    "bytes": 31802
+  },
+  ".latexmkrc": {
+    "sha256": "68afcdf66b12bf6cfd97efe75ff470de68c25ddafbb1d2b98a894d2b054aa245",
+    "git_blob_sha1": "552e2af98a7814a5f17e83f9040fb77c4f7d4eb5",
+    "bytes": 65
+  },
+  "README.md": {
+    "sha256": "14c0bf1fa3ec7cc0d943cc10723af6cb32c8220f577d25aa1052900357b45ab7",
+    "git_blob_sha1": "9df89a511ec613d4c3e8afef11c2647174efe60c",
+    "bytes": 6736
+  },
+  "figures/continuous_operating_surface.pdf": {
+    "sha256": "e9c9c57fe9e74bd4148cfd6986e990fa40daf2f5d03c6ee29d4b0ff9b4aeb6ba",
+    "git_blob_sha1": "4a74cdf0f13d0d9a2f5fbbaa0a4b9be229af309f",
+    "bytes": 16046
+  },
+  "figures/continuous_strength_surface.pdf": {
+    "sha256": "7f1485375b06fe4d1531c65b74f2020aac9352e1d2b985e60c4cfb8e5f64dfc8",
+    "git_blob_sha1": "c97e98ea1e00f5c899e559e683a0a5a9cf00c4d6",
+    "bytes": 14987
+  },
+  "figures/mousebrainbench_architecture_5stage.png": {
+    "sha256": "df4087d663a140c03d8710bf04cd4743951f3dfc24cdcb4a7152513931f7947c",
+    "git_blob_sha1": "ff8dbbb82862b2fbc8053a0f02bd9a1266b182e0",
+    "bytes": 88962
+  },
+  "figures/sensitivity_ablation.pdf": {
+    "sha256": "f05a6312a06d51c19fb49de0f0afdf34aedf4a3b85f9bc7256e405ed143854fe",
+    "git_blob_sha1": "5b571b3c7a917c810264302d1182b38d87eb941c",
+    "bytes": 30066
+  },
+  "analysis/audit_microns_common_support.py": {
+    "sha256": "a271e9e50ff6b292ebf3637f437ba515e8c33faf7ddc7aa3a8d6f413201b7a8b",
+    "git_blob_sha1": "66e370c6bd72abcd2c70bf81cda5f7c6d850d9ce",
+    "bytes": 3533
+  },
+  "analysis/run_continuous_calibration.py": {
+    "sha256": "20abac4c23b29c2ad853489323f3f9e185248fe26600a65c7d130d2845c68bf7",
+    "git_blob_sha1": "0451c6ba0695662bff47521be27755a7e469dfef",
+    "bytes": 22763
+  },
+  "analysis/verify_frozen.py": {
+    "sha256": "346ea475976f8dd8939948bb488e3153eb39a792d39c102983a441ac02d8d215",
+    "git_blob_sha1": "17dcf6c82e014f74ecdeff5e37e9b69e6470b8a0",
+    "bytes": 5286
+  },
+  "results/continuous_calibration/continuous_calibration.json.gz": {
+    "sha256": "141909c3aa1735f1806145031d75ba433c064cc46fde4a575c648b744cd83028",
+    "git_blob_sha1": "1762bca9e8869215d558d7bb9eb4ab397631dd93",
+    "bytes": 62319
+  },
+  "results/continuous_calibration/independent_var.csv": {
+    "sha256": "b62dc638c35f357dc4a46e3fa9b586dea8325462a45f01a8d90afc41c2a9a958",
+    "git_blob_sha1": "f5cabae57ad049beb8b8b747d0db9d60b976a5eb",
+    "bytes": 2594
+  },
+  "results/continuous_calibration/independent_var_original.csv": {
+    "sha256": "e48354d761b0fc2f045bda8af5fef398e2f50cd6281b7b7c1b9f702c8d1b75de",
+    "git_blob_sha1": "d87a6beeea0f382f8abec83a552b18bb13afa984",
+    "bytes": 2625
+  },
+  "results/continuous_calibration/operating_surface.csv": {
+    "sha256": "9623841f4f4c2a8e7c2278493cadfdec7b2c62a13657fa229f14455917f06a2a",
+    "git_blob_sha1": "e7c3fb42830567ecbdfc8474d1df84a318f75ebc",
+    "bytes": 1103
+  },
+  "results/continuous_calibration/original_partition_records.zip": {
+    "sha256": "a65f9a8561eb9f983d9fdb0bd535816d85d1be6bf984dab7d746d3eedbbe19ae",
+    "git_blob_sha1": "42183cbd2dde354f72d8dd609dd491805cd50780",
+    "bytes": 67754
+  },
+  "results/continuous_calibration/strength_surface.csv": {
+    "sha256": "b92ef35889cb13a77c7764096a3e6b56677e7affc8cda43fd07fd19a2a59a946",
+    "git_blob_sha1": "79123e95b38221748f813951e0734929a6b8afe2",
+    "bytes": 1527
+  },
+  "results/continuous_calibration/verification_20261203.json": {
+    "sha256": "01de022bba85ddb78fedae15564a567b3b6205e95de2b4c4160215919d5960d2",
+    "git_blob_sha1": "cd42e2934862f24bbcc816679aec8cb973a5181e",
+    "bytes": 1723
+  },
+  "results/source_audit_20261203.json": {
+    "sha256": "1d5ebb4ce6abd02ec641fe6d5c64406529e702ecd01663bf5d5561602a30068a",
+    "git_blob_sha1": "da9d3a50fa2f47ea55cc531be8835de2e464c1ea",
+    "bytes": 671
+  }
+}

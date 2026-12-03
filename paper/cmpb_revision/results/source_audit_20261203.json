@@ -1,0 +1,25 @@
+{
+  "citation_keys": 36,
+  "bib_entries": 36,
+  "bbl_entries": 36,
+  "missing_bib": [],
+  "unused_bib": [],
+  "bbl_missing": [],
+  "bbl_extra": [],
+  "undefined_refs": [],
+  "duplicate_labels": [],
+  "uncited_fig_table_labels": [],
+  "figures": [
+    "figures/mousebrainbench_architecture_5stage",
+    "figures/continuous_operating_surface.pdf",
+    "figures/continuous_strength_surface.pdf",
+    "figures/sensitivity_ablation.pdf"
+  ],
+  "missing_graphics": [],
+  "tables": 9,
+  "figure_environments": 3,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "numpy": "2.3.5",
+  "matplotlib": "3.10.8",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+}

@@ -1,0 +1,3 @@
+# CMPB-source editorial revision (2026-12-03)
+
+The exact author-supplied CMPB sources were recovered and corrected. The canonical unified source and all required graphics/template files, frozen 1,200-run records, corrected CSV, original script and verification outputs are in [`paper/cmpb_revision/`](../paper/cmpb_revision/README.md). Compile that directory's `main.tex`, not the historical `paper/main.tex` or EAAI builder. The old main and the identifiability research branch are preserved; no change to MouseClaimBench. See the package README for the unresolved MICrONS common-support and release/license checks. The revision is not yet a journal-specific submission package.

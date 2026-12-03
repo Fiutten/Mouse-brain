@@ -1,0 +1,81 @@
+{
+  "original_json_sha256": "e1e6a68f348f6543976db42b2f6de9c9513204cbd17e7c40a0c0fa4937cee81d",
+  "frozen_checks": {
+    "operating": {
+      "records": 336,
+      "passes": 287,
+      "partition_files_match": true,
+      "aggregate_cells": 28,
+      "csv_match": true
+    },
+    "strength": {
+      "records": 432,
+      "passes": 267,
+      "partition_files_match": true,
+      "aggregate_cells": 36,
+      "csv_match": true
+    },
+    "independent_var": {
+      "records": 432,
+      "passes": 72,
+      "partition_files_match": true,
+      "aggregate_cells": 36,
+      "csv_match": true
+    }
+  },
+  "rerun": {
+    "runs": 1200,
+    "decision_and_block_matches": 1200,
+    "max_abs_metric_difference": 0.0,
+    "exact_stat_dict_matches": 1200,
+    "mismatch_ids": []
+  },
+  "strength_nonzero": {
+    "runs": 300,
+    "passes": 267
+  },
+  "contested_cell": {
+    "latency": 0.02,
+    "alpha": 0.1,
+    "runs": 12,
+    "passes": 0
+  },
+  "state_scenarios": {
+    "common_drive": {
+      "runs": 108,
+      "passes": 0,
+      "block_pass_counts": {
+        "reproducibility": 108,
+        "topology": 0,
+        "direction": 0
+      }
+    },
+    "directed_chain": {
+      "runs": 108,
+      "passes": 72,
+      "block_pass_counts": {
+        "reproducibility": 72,
+        "topology": 108,
+        "direction": 108
+      }
+    },
+    "direction_without_topology": {
+      "runs": 108,
+      "passes": 0,
+      "block_pass_counts": {
+        "reproducibility": 72,
+        "topology": 0,
+        "direction": 108
+      }
+    },
+    "undirected_topology": {
+      "runs": 108,
+      "passes": 0,
+      "block_pass_counts": {
+        "reproducibility": 72,
+        "topology": 108,
+        "direction": 0
+      }
+    }
+  }
+}
