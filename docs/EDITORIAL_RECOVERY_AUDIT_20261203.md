@@ -19,3 +19,6 @@ Alternative: Frontiers in Neuroinformatics (Technology and Code/Methods); offici
 
 ## Next bounded revision
 Obtain actual last CMPB source. Use isolated revision branch from appropriate source snapshot. Run existing QA, audit manuscript values against frozen artifacts and primary MICRONS support, correct only demonstrated issues, delimit claims, verify citations/figures/build, license and data availability, then adapt to selected journal and prepare honest cover letter/disclosure. No new external biological validation required for the resource/software scope. No manuscript modified in this audit.
+
+## CI outcome addendum
+Run 47085349063: installation and Python compileall passed. Full pytest stopped during collection with ten errors, all in historical cognitive_organism tests importing missing optional gymnasium (legacy-cognitive extra). No neuroscience test success is inferred. No tracked changes reported by git status. JUnit artifact 15708570749. Workflow revision bafb0725388b34d8a2a5f09a05bcc2d7f6f5f8a5 explicitly excludes those ten legacy files for scoped neuroscience QA; no source or experiment modified, and exclusions are reported rather than silently swallowed. The revised run outcome is not yet verified. Full legacy suite remains untested. This is a packaging/suite-scoping defect, not evidence that the paper's numerical results are false.
