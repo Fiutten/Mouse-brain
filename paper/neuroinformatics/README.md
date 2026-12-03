@@ -17,3 +17,6 @@ Upload the ZIP to Overleaf, select `main.tex` and pdfLaTeX. Build using `latexmk
 3. Confirm journal article-type selection, coauthor approval, conflicts, funding and ethics, AI disclosure and MouseClaimBench status. Do not submit while another journal is considering this same manuscript. No new datasets, simulations or external contacts required for the editorial adaptation.
 
 Official requirements: https://link.springer.com/journal/12021/submission-guidelines ; https://link.springer.com/journal/12021/aims-and-scope .
+
+## Figure-path compatibility fix (2026-12-03)
+Restored all four historical CMPB figure filenames in the LaTeX source and directory, to allow direct replacement of main.tex in existing Overleaf projects. Graphics bytes and scientific content unchanged. Compiled twice using existing matching BBL; all 27 rendered pages pixel-identical to the previous Neuroinformatics PDF. BibTeX unavailable in this run; bibliography unchanged.
