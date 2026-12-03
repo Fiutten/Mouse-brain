@@ -1,0 +1,37 @@
+name: Editorial baseline QA
+on:
+  push:
+    branches:
+      - research/identifiability-audit-20261201
+    paths:
+      - .github/workflows/editorial-baseline-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ff0aca9f7b7c9eddf201e1942240c7afdd5f0f8f
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install original package and development dependencies
+        run: python -m pip install -e '.[dev]'
+      - name: Compile Python code
+        run: python -m compileall -q mousebrainbench scripts
+      - name: Run existing test suite without changing frozen artifacts
+        run: python -m pytest -ra --junitxml=/tmp/editorial-tests.xml
+      - name: Report frozen-source tracked changes
+        if: always()
+        run: git status --short
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-baseline-test-report
+          path: /tmp/editorial-tests.xml
+          if-no-files-found: warn
