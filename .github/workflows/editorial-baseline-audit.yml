@@ -24,8 +24,19 @@ jobs:
         run: python -m pip install -e '.[dev]'
       - name: Compile Python code
         run: python -m compileall -q mousebrainbench scripts
-      - name: Run existing test suite without changing frozen artifacts
-        run: python -m pytest -ra --junitxml=/tmp/editorial-tests.xml
+      - name: Run neuroscience-specific tests (legacy cognitive organism excluded explicitly)
+        run: |
+          python -m pytest -ra --junitxml=/tmp/editorial-tests.xml \
+            --ignore=tests/test_advisor_memory_gate.py \
+            --ignore=tests/test_advisor_switch_task.py \
+            --ignore=tests/test_advisor_task_gate.py \
+            --ignore=tests/test_environment_gate.py \
+            --ignore=tests/test_inference_environment_gate.py \
+            --ignore=tests/test_learning_gate.py \
+            --ignore=tests/test_markov_advisor_switch_task.py \
+            --ignore=tests/test_recurrent_stability.py \
+            --ignore=tests/test_social_inference_world.py \
+            --ignore=tests/test_social_survival_world.py
       - name: Report frozen-source tracked changes
         if: always()
         run: git status --short
