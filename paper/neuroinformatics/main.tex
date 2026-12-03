@@ -1,0 +1,875 @@
+\documentclass[11pt,a4paper]{article}
+% Journal-specific content adaptation for Neuroinformatics (Software Original Article).
+% Standard LaTeX class; publisher's recommended sn-jnl template was not retrievable.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=23mm]{geometry}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,array}
+\usepackage[natbibapa]{apacite}
+\usepackage{acro}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={MouseBrainBench: A cross-resource software benchmark for evaluating mouse-brain computational models},pdfauthor={Alberto Fernandez-Isabel; Isaac Martin de Diego; Ruben Fuentes-Fernandez}}
+
+\renewcommand{\doiprefix}{}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\usepackage[font=small,labelfont=bf,labelsep=space]{caption}
+\captionsetup[figure]{name=Fig.}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.7}
+\DeclareAcronym{ai}{short=AI,long=Artificial Intelligence}
+\DeclareAcronym{bmtk}{short=BMTK,long=Brain Modeling ToolKit}
+\DeclareAcronym{bold}{short=BOLD,long=blood-oxygen-level-dependent}
+\DeclareAcronym{cave}{short=CAVE,long=Connectome Annotation Versioning Engine}
+\DeclareAcronym{ccf}{short=CCF,long=Common Coordinate Framework}
+\DeclareAcronym{microns}{short=MICrONS,long=Machine Intelligence from Cortical Networks}
+\DeclareAcronym{mis}{short=MIS,long=Mechanistic Identifiability Score}
+\DeclareAcronym{ml}{short=ML,long=Machine Learning}
+\DeclareAcronym{mlp}{short=MLP,long=Multilayer Perceptron}
+\DeclareAcronym{rq}{short=RQ,long=Research Question}
+\DeclareAcronym{svd}{short=SVD,long=Singular-Value Decomposition}
+\DeclareAcronym{tvb}{short=TVB,long=The Virtual Brain}
+\DeclareAcronym{tvmb}{short=TVMB,long=The Virtual Mouse Brain}
+\DeclareAcronym{v1}{short=V1,long=Primary Visual Cortex}
+\DeclareAcronym{vbn}{short=VBN,long=Allen Visual Behavior Neuropixels}
+\DeclareAcronym{vv}{short=V\&V,long=Verification and Validation}
+
+
+\title{MouseBrainBench: A cross-resource software benchmark for evaluating mouse-brain computational models}
+\author{Alberto Fern\'andez-Isabel$^{1,*}$ \and Isaac Mart\'in de Diego$^{1}$ \and Rub\'en Fuentes-Fern\'andez$^{2}$}
+\date{}
+\begin{document}
+\maketitle
+\begin{center}
+\small
+$^1$ Data Science Laboratory, Research Centre for Intelligent Information Technologies (CETINIA), Rey Juan Carlos University, M\'ostoles, Madrid, Spain.\\[3pt]
+$^2$ Institute of Knowledge Technology, Department of Software Engineering and Artificial Intelligence, Complutense University of Madrid, Madrid, Spain.\\[3pt]
+$^*$ Corresponding author: \href{mailto:alberto.fernandez.isabel@urjc.es}{alberto.fernandez.isabel@urjc.es}
+\end{center}
+\begin{abstract}
+Computational models of the mouse brain are commonly evaluated through predictive performance, although reproducibility, anatomical organisation and directed dynamics require different observations and controls. MouseBrainBench is a software benchmark that integrates resource-specific analyses and reports these properties separately. The implementation combines synthetic verification cases, Allen Visual Behavior Neuropixels recordings, Static and Dynamic Sensorium prediction tasks, and functional connectomics from the Machine Intelligence from Cortical Networks (MICrONS) resource. An initial 108-run synthetic suite and 1,200 additional runs examine sensitivity to noise, sample size, timing and candidate strength across Gaussian and linear state-space generators. These tests use known generative information and verify the implemented criteria rather than blind mechanism identification. In the state-space suite, 72 of 108 directed-chain runs satisfy the stipulated criteria, while none of 324 designed negative cases passes. Allen recordings exhibit high reproducibility without passing topology or direction criteria. Sensorium comparisons show that predictive gains depend on baseline strength. MICrONS shows a positive local structure--function contrast across internal hold-out windows, subject to control-matching and dyadic-dependence limitations. The software provides a reproducible workflow for computing and comparing complementary evaluation outcomes without treating prediction as proof of mechanism. It is not a new neural simulator, causal discovery algorithm or general theory of scientific validity.
+\end{abstract}
+\noindent\textbf{Keywords:} Neuroinformatics; Benchmarking; Computational neuroscience; Model validation; Reproducible research; Structure--function relationships
+\acresetall
+
+\section{Introduction}
+\label{sec:introduction}
+
+\ac{ai}-based computational models are increasingly used to analyse and interpret experimental observations in neuroscience. In the laboratory mouse (\emph{Mus musculus}), public infrastructures provide standardised neurophysiological recordings, predictive benchmarks, anatomical atlases, and electron-microscopy reconstructions \citep{siegle2021survey,willeke2023retrospective,turishcheva2024retrospective,wang2020ccf,oh2014mesoscale,bae2025microns}. These resources describe different scales and observables of the same biological system, from population activity across brain regions to synaptic connectivity in a restricted cortical volume. They therefore support increasingly accurate computational models, but they do not provide interchangeable evidence.
+
+The central validation problem is not that predictive metrics are uninformative, but that the interpretation attached to them can exceed what was actually observed. A model can predict neural responses without identifying the circuit that generated them; a response can be reproducible across animals while remaining compatible with several topologies; and an anatomical graph can be plausible without its directed dynamics being identifiable from observational data. Prediction, reproducibility, structural specificity, directionality, and causal explanation consequently answer different scientific questions.
+
+This problem is not conceptually new. Verification, validation, and model-credibility frameworks have long required evidence to be judged relative to a question of interest or context of use rather than treating a model as generically ``validated'' \citep{asme2018vv40,oberkampf2010verification,sargent2013verification,riedmaier2021vvuq,braakman2021systems}. MouseBrainBench builds on that principle rather than claiming to originate it. The neuroinformatics objective addressed here is narrower and domain-specific: to provide an executable benchmark protocol that instantiates claim-dependent validation across heterogeneous public resources used for mouse-brain modelling while preserving their different evidential meanings.
+
+Operationalising that gap is non-trivial for three reasons. First, the relevant resources expose incompatible experimental units and observables: sessions and repeated responses in Allen, held-out prediction in Sensorium, and co-registered synaptic and functional measurements in \ac{microns}. Second, each interpretation requires a different control structure, including permuted or disconnected topologies, predictive baselines, and distance- or degree-matched non-connected pairs. Third, a benchmark intended to test scientific interpretation must include both positive and negative cases; otherwise, it can verify metric computation without testing whether unsupported claims are actually blocked.
+
+Existing infrastructures solve complementary but different problems. \ac{bmtk} and \ac{tvb} provide simulation capabilities \citep{dai2020bmtk,tvb2013}, while Sensorium standardises predictive evaluation \citep{willeke2023retrospective,turishcheva2024retrospective}. These systems are not shortcomings that MouseBrainBench attempts to replace. Instead, they motivate a benchmark layer whose unit of evaluation is the correspondence between a declared interpretation and the evidence available for it.
+
+Accordingly, this paper presents \emph{MouseBrainBench}, a cross-resource benchmark for claim-aware validation of partial mouse-brain digital models. A benchmark instance declares the interpretation under test, the observable quantities, the evidence blocks required for that interpretation, the resource-specific controls, and the decision thresholds. Evidence blocks are evaluated independently and combined non-compensatorily: a positive result in one block cannot repair a required block that is failed or unavailable. The \ac{mis} is retained only as a diagnostic summary of block strength; it is not proposed as a universal measure of model credibility or mechanistic truth.
+
+The contribution is therefore an executable \emph{operationalisation and stress test} of claim-dependent validation in mouse-brain modelling, not a new general credibility theory. Truth-assisted synthetic systems are evaluated first as canonical failure modes and then through continuous operating-characteristic surfaces and a structurally distinct state-space generator, testing the behaviour of the declared criteria across designed inputs rather than recovering an unknown mechanism. \ac{vbn} provides a real-data negative mechanistic case in which reproducibility is strong but topology and direction remain unsupported. Static and Dynamic Sensorium test whether predictive utility remains bounded to prediction. \ac{microns} supplies the positive case, using matched anatomical controls and two non-overlapping internal hold-out windows for a predefined local structure--function endpoint. Together, these cases test whether one protocol can preserve valid partial evidence while preventing semantic promotion to stronger claims.
+
+The rest of the article is organised as follows. Section~\ref{sec:contributions} states the specific benchmark contributions. Section~\ref{sec:related-work} positions the work against model-credibility frameworks, predictive benchmarks, simulation infrastructures, and connectomic studies. Section~\ref{sec:framework} describes the benchmark protocol and decision model. Section~\ref{sec:evaluation} evaluates the protocol across synthetic and public resources. Section~\ref{sec:discussion} discusses the resulting evidence, limitations, and scope. Section~\ref{sec:conclusions} concludes the paper.
+
+\section{Main contributions}
+\label{sec:contributions}
+
+MouseBrainBench does not claim novelty for the general principle that model credibility is context- or claim-dependent, nor for conjunctive logic itself. Its contribution is the construction and evaluation of a mouse-brain benchmark that makes those principles executable across resources with different observables, controls, and evidential scopes. The specific contributions are:
+
+\begin{itemize}
+  \item \textbf{A cross-resource validation benchmark.} The benchmark maps four bounded claim classes---predictive adequacy, empirical reproducibility, local structure--function association, and mechanistic identifiability---to resource-specific evidence blocks while preserving the semantics of \ac{vbn}, Static and Dynamic Sensorium, and \ac{microns}. Heterogeneous resources are therefore used as complementary validation regimes rather than pooled as repeated measurements of one system.
+
+  \item \textbf{Truth-assisted verification across two generator families.} Four canonical systems instantiate directed timing, shared input, spatial structure without timing differences, and timing differences without a topology-specific candidate. A 108-run finite calibration is followed by 1,200 additional runs: 336 map complete-mechanism admission across sample size and observation noise, 432 map admission across directional and topology-candidate strength, and 432 repeat the audit in a structurally distinct stochastic linear state-space generator. Thresholds are fixed globally within each generator family and are not retuned by condition. This quantifies passage and withholding of the declared criteria under designed positive and negative conditions rather than relying on a single-seed demonstration. It does not estimate the error rate of identifying an unknown biological mechanism.
+
+  \item \textbf{Real-data negative controls for semantic overinterpretation.} \ac{vbn} and Sensorium are used to test whether strong reproducibility or useful prediction remains bounded to the claim actually supported by the data. This converts absence of topology, direction, subject-specific anatomy, or intervention into an explicit benchmark outcome rather than an informal caveat.
+
+  \item \textbf{A bounded positive \ac{microns} case with nuisance-aware controls and internal hold-out reproduction.} A predefined local structure--function endpoint is evaluated against distance- and degree-matched controls, multiplicity correction, unit-cluster bootstrap intervals, and two non-overlapping hold-out windows. The objective is not a new wiring rule, but a positive test showing that the same benchmark can admit a restricted empirical claim when its required evidence is present.
+
+  \item \textbf{Reproducible benchmark artefacts and claim-level reporting.} The benchmark preserves resource identifiers, seeds, thresholds, controls, block outcomes and bounded interpretations in machine-readable outputs and associated source files. The publication summary documents the selected results; versioned source and artefacts permit subsequent audits of changes.
+\end{itemize}
+
+The software contribution is intentionally limited. MouseBrainBench is a domain-specific benchmark and engineering protocol for testing the relationship between heterogeneous neurocomputational evidence and bounded interpretations. It is not proposed as a replacement for general V\&V standards, as a calibrated statistical test of mechanistic truth, or as a formal knowledge-authorization system. A separate companion manuscript, MouseClaimBench (submitted to Knowledge and Information Systems), studies symbolic authorization over heterogeneous evidence packages and their integrity. Selected frozen numerical outputs from the present benchmark serve as retrospective inputs to that companion; they are not new independent validation there. Here the contribution is the numerical evaluation of neurocomputational data and models, not the companion's authorization or integrity machinery.
+
+\section{Related work}
+\label{sec:related-work}
+MouseBrainBench is positioned at the intersection of neural-response prediction, multiscale brain simulation, connectomics, and model-credibility research. These areas share data sources and biological targets, but they support different types of scientific claims and therefore require different validation evidence. Consequently, the literature is reviewed according to the evidential role that each research direction can provide, instead of as a catalogue of related tools or datasets.
+
+The review is organised into four complementary perspectives. First, model credibility and claim documentation establish the conceptual basis for separating intended use, validation evidence, and scientific interpretation. Second, standardised recordings and predictive benchmarks are examined with particular attention to the limits of response prediction. Third, multiscale simulation and digital-brain models are discussed as mature infrastructures for generating candidate neural dynamics. Finally, connectomics and structure--function studies are reviewed because they provide the evidential basis for the local \ac{microns} validation case used in this work.
+
+\subsection{Model credibility and claim documentation}
+\label{subsec:model-credibility}
+The central problem addressed by MouseBrainBench belongs to model credibility rather than neural modelling alone. Verification and validation frameworks distinguish whether a model is implemented correctly, whether it is adequate for a specified intended use, and how uncertainty affects that use \citep{asme2018vv40,oberkampf2010verification,sargent2013verification,riedmaier2021vvuq}. Braakman et al. make the same point for systems models: validation evidence must be interpreted relative to the question and intended use, and strong agreement in one setting does not make a model generically valid \citep{braakman2021systems}. MouseBrainBench therefore does not claim novelty for tying validation to purpose. Its contribution is to instantiate that principle as an executable benchmark over heterogeneous mouse-brain resources and to test the benchmark on known-truth, real negative, predictive, and bounded positive regimes.
+
+Neuroscience has its own validation literature. Tohka et al. argue that method validation is a research problem in its own right, particularly because physiological ground truth is often unavailable and purely synthetic checks can become little more than sanity tests unless they reproduce relevant experimental structure \citep{tohka2016validation}. Related neuroinformatics work likewise distinguishes internal from external validation and emphasises collaborative validation of computational models \citep{fitzpatrick2022validation}. These studies motivate stronger neuroscience-specific validation practice, but they do not provide the cross-resource claim benchmark evaluated here. The distinction is important: MouseBrainBench is not novel because it advocates validation, but because it instantiates a common protocol across prediction, reproducibility, topology, direction, and local structure--function evidence and then subjects that protocol to both truth-known and real-data positive/negative regimes.
+
+\ac{ml} reporting practices extend this principle by documenting intended uses, evaluation data, limitations, and execution conditions through datasheets, model cards, and reproducibility checklists \citep{gebru2021datasheets,mitchell2019modelcards,pineau2021reproducibility}. MouseBrainBench adopts this perspective by explicitly linking every reported interpretation to a predefined claim contract, associated controls, and reproducible evidence.
+
+Digital-twin research reaches a similar conclusion from an engineering perspective. Mature definitions emphasise correspondence with a physical entity, lifecycle data exchange, uncertainty management, and intended use \citep{jones2020digitaltwin,rasheed2020digitaltwin,fuller2020digitaltwin,shao2022credibility}. Consequently, MouseBrainBench uses digital-twin terminology conservatively: it audits partial digital representations, whereas complete mouse-brain twin claims remain unsupported without entity-specific calibration, broad state coverage, and intervention-level validation.
+
+Table~\ref{tab:positioning} makes the methodological boundary explicit. General credibility frameworks provide the governing principle of context-dependent validation, while neuroscience benchmarks provide high-quality predictive or anatomical measurements. MouseBrainBench contributes neither a new V\&V standard nor a new predictor; it contributes a domain-specific executable benchmark that combines heterogeneous evidence regimes and explicitly tests both claim admission and claim blocking.
+
+\begin{table}[tp]
+\caption{Positioning of MouseBrainBench relative to representative validation and neuroscience paradigms. ``Primary scope'' denotes the main object evaluated by each approach rather than an absolute capability boundary.}
+\label{tab:positioning}
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.4cm}Y@{}}
+\toprule
+Approach & Primary scope & What it establishes & Gap addressed here \\
+\midrule
+General V\&V / credibility frameworks & Context of use, credibility factors, uncertainty, acceptance criteria & Whether a model is sufficiently credible for a declared use & Do not provide a mouse-brain cross-resource benchmark with resource-specific negative and positive regimes \\
+Neuroscience validation studies & Ground truth, reproducibility, internal/external validity, method-specific controls & Whether a neuroscience method is adequately validated under its experimental setting & Motivate validation practice but do not instantiate one cross-resource claim protocol across predictive, structural, and directional evidence \\
+Predictive neuroscience benchmarks & Held-out neural-response prediction under a fixed protocol & Comparative predictive utility and generalisation & Do not test whether predictive success supports topology, direction, or mechanism \\
+Simulation and digital-brain infrastructures & Construction and execution of neural models at one or more scales & Executable candidate dynamics under declared model assumptions & Successful simulation is not itself a claim-specific validation protocol \\
+MouseBrainBench & Cross-resource benchmark of bounded scientific interpretations & Whether predefined evidence blocks pass for the declared interpretation, with positive and negative benchmark cases & Operationalises claim-dependent validation across heterogeneous public mouse-brain resources \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+\subsection{Standardised neural recordings and response prediction}
+\label{subsec:recordings-prediction}
+Standardised mouse-brain resources have established reproducible benchmarks for analysing neural activity and evaluating predictive models. The Allen Brain Observatory provides large-scale neurophysiological recordings that support comparisons across sessions, animals, and analysis pipelines \citep{siegle2021survey}. The \ac{vbn} dataset is particularly relevant because it combines extracellular recordings with controlled visual and behavioural conditions. However, these data remain observations of neural activity and not direct measurements of the synaptic circuitry that generated it. Consequently, several alternative circuit organisations may be compatible with the same recorded responses.
+
+Anatomical standardisation provides complementary evidence. The Allen Mouse Brain \ac{ccf} enables regional alignment through a common anatomical reference \citep{wang2020ccf}, while the Allen Mouse Brain Connectivity Atlas supplies mesoscale projection estimates derived from tracer experiments and statistical modelling \citep{oh2014mesoscale,knox2019connectome}. These resources are fundamental for large-scale modelling, but neither constitutes an observed subject-specific connectome. MouseBrainBench treats atlas identity, inferred connectivity, and measured connectivity as distinct forms of evidence with different interpretative scopes.
+
+Sensorium established a common evaluation framework for predicting neural responses to natural images in mouse visual cortex \citep{willeke2023retrospective}, later extended to dynamic stimuli, behavioural variables, and out-of-distribution evaluation \citep{turishcheva2024retrospective}. These benchmarks have substantially advanced predictive modelling by providing shared datasets, evaluation protocols, and reproducible comparisons between architectures. More recently, foundation models have further extended neural-response prediction and functional characterisation of the \ac{microns} animal \citep{wang2025foundation}. Such developments strengthen predictive modelling as an experimental tool, while increasing the need to distinguish between predictive performance and evidence about biological organisation.
+
+This distinction has also been highlighted in recent work on neural digital twins. Liscai et al. showed that models capable of accurately reproducing single-neuron responses may nevertheless fail to preserve essential properties of population-level response geometry \citep{liscai2025population}. Their results illustrate that the validity of a model depends on the scientific question being addressed and not only on a single predictive metric.
+
+Collectively, these resources establish reproducible standards for neural-response prediction, anatomical reference, and functional modelling. However, they do not determine whether predictive success justifies anatomical, directional, or mechanistic interpretations. MouseBrainBench retains these predictive evaluation protocols while treating predictive performance as one evidence block within a broader claim-aware validation framework.
+
+\subsection{Multiscale simulation and digital-brain models}
+\label{subsec:multiscale-simulation}
+Biologically grounded simulators address the generation of neural dynamics rather than the validation of the scientific claims derived from them. For instance, the \ac{bmtk} provides workflows for constructing and simulating multiscale neural networks from cellular and connectivity information \citep{dai2020bmtk}, and \ac{tvb} models large-scale population dynamics over structural connectomes \citep{tvb2013}. Together, these platforms demonstrate that simulation engines, model formats, and numerical integration are already mature research infrastructures.
+
+Mouse-specific modelling further extends these capabilities. \ac{tvmb} adapts connectome-based population modelling to tracer- and imaging-derived mouse connectomes \citep{melozzi2017virtualmouse}, whereas the Allen \ac{v1} model integrates anatomical, physiological, and cellular measurements into detailed cortical circuit simulations \citep{billeh2020v1}. More recent Digital Twin Brain proposals seek to integrate multiscale biological knowledge with \ac{ai}-driven computational models \citep{xiong2023dtb}. These developments substantially advance biologically realistic simulation, but they do not by themselves determine which scientific claims are supported by the resulting model outputs.
+
+Successful simulation demonstrates that a computational model is executable and internally consistent with respect to its assumptions. Biological interpretation, however, requires additional evidence concerning parameter provenance, target observability, structural specificity, and validation against independent observations or interventions. Consequently, predictive agreement or successful numerical execution cannot by themselves establish anatomical, mechanistic, or digital-twin claims.
+
+MouseBrainBench complements these simulation frameworks by providing a claim-aware validation layer that operates independently of the underlying modelling technology. External simulators generate candidate predictions or dynamics, whereas the framework evaluates whether the available evidence is sufficient to support the intended scientific interpretation. This separation reserves stronger digital-twin claims for models that additionally demonstrate entity-specific calibration, broad state coverage, and appropriate interventional validation.
+
+\subsection{Connectomics and structure--function analysis}
+\label{subsec:connectomics}
+Electron-microscopy connectomics provides the most direct local evidence of synaptic organisation. \acs{microns} combines dense reconstructions of mouse visual cortex with functional measurements and cellular annotations, enabling connectivity and neural function to be analysed within the same co-registered population \citep{bae2025microns}. Unlike response-only datasets, it permits local structure--function relationships to be evaluated using observed synaptic connectivity.
+
+The integration of functional imaging and electron microscopy predates \ac{microns}. Earlier studies demonstrated that cortical anatomy and visual physiology can be co-registered at smaller scales \citep{bock2011network}, while recent work has substantially expanded the spatial coverage and biological richness of these analyses. Because \ac{microns} continues to evolve,
+reproducible analyses require explicit versioning of segmentations and annotations. The \ac{cave} infrastructure provides this capability through materialised snapshots and version-controlled queries \citep{dorkenwald2025cave}, allowing MouseBrainBench to record the exact provenance of every connectomic analysis.
+
+Recent analyses have also established robust local relationships between cortical connectivity and functional similarity. Ding et al. demonstrated like-to-like connectivity across cortical layers and visual areas using receptive-field decomposition and axon-dendrite proximity controls \citep{ding2025wiring}.
+
+The present work is linked to that area as it uses
+a simpler, predefined structure--function endpoint as a bounded validation case for evaluating the behaviour of the claim-aware audit.
+Structure--function analyses are subject to important confounding factors, including spatial distance, neuronal degree, cortical area, cell class, and sampling variability. Consequently, meaningful comparisons require matched controls, multiplicity correction, resampling at the level of biological units, and independent validation outside the discovery cohort. These methodological requirements motivate the design of the \ac{microns} evaluation presented later in this paper.
+
+Overall, connectomic studies establish the biological relevance of local structure--function relationships, but do not by themselves provide a general decision framework for determining which scientific interpretations are justified by the available evidence. MouseBrainBench addresses this methodological gap by evaluating evidence and interpretation together through an explicit claim-aware audit.
+
+\section{MouseBrainBench framework}
+\label{sec:framework}
+The objective of MouseBrainBench is to operationalise claim-dependent validation as a reproducible benchmark for partial mouse-brain digital models. The framework is deliberately narrower than a general model-credibility standard: it assumes that the scientific question and candidate interpretation have already been declared, then tests whether the resource-specific evidence required for that interpretation is observable and passes predefined controls. Its role is therefore between model execution and scientific interpretation, not in place of a neural simulator, predictive benchmark, or general V\&V methodology.
+
+MouseBrainBench is organised around claim declaration, evidence design, resource-specific execution, evidence integration, and bounded reporting. The engineering difficulty lies in preserving the meaning of heterogeneous observations while exposing them through one reproducible protocol. A repeated population response, a held-out predictive correlation, an inferred mesoscale projection, and an observed synaptic edge may all be represented numerically, but they are not interchangeable validation evidence.
+
+The framework is governed by three design principles. First, heterogeneous resources must preserve their original evidential meaning. Repeated neural responses, inferred mesoscale connectivity, observed synaptic connectivity, and held-out model predictions cannot be treated as equivalent observations simply because they share a numerical representation. Second, validation is non-compensatory: strong predictive performance cannot compensate for missing subject-specific anatomy, and reproducibility cannot establish directed or mechanistic evidence. Third, every decision must remain fully traceable to the corresponding configuration, software version, input artefacts, control models, thresholds, and statistical procedures that produced it.
+
+These principles are implemented through the five-stage workflow shown in Fig.~\ref{fig:framework-workflow}. The figure uses abbreviated column labels for readability. \emph{Claim} corresponds to declaration of the intended scientific interpretation and verification of whether the required observables are available. \emph{Contract} specifies the evidence blocks, metrics, null models, thresholds, multiplicity-control strategy, and discovery/hold-out design before any interpretation is made. \emph{Execution} covers resource-specific adapters, analysis runs, metric computation, and provenance capture. \emph{Integration} denotes the stage in which block-level decisions, multiplicity control, and the non-compensatory rule are applied to the computed evidence. \emph{Report} denotes the final claim gate, where admitted and blocked interpretations are produced together with reproducible artefacts. The same workflow therefore defines both the validation logic and the executable architecture of MouseBrainBench.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/Fig1.png}
+  \caption{MouseBrainBench workflow and modular architecture. The abbreviated column labels denote the five validation stages: (1) claim declaration and observability, (2) evidence-contract design, (3) evidence execution and scoring, (4) integration of evidence under a non-compensatory rule, and (5) claim-gate reporting. The boxes inside each column summarise the main implementation components rather than exhaustively listing all internal modules.}
+  \label{fig:framework-workflow}
+\end{figure}
+Table~\ref{tab:workflow-operational-stages} expands the compact workflow labels by specifying the operational meaning, main internal components, and output artefact of each stage. The table complements Fig.~\ref{fig:framework-workflow}: the figure provides the high-level validation flow, whereas the table makes explicit how each stage is implemented within the framework. The next subsections describe these stages in detail.
+
+\begin{table}[tp]
+\centering
+\caption{Operational meaning of the five MouseBrainBench workflow stages.}
+\label{tab:workflow-operational-stages}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth} Y Y >{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+\textbf{Stage} & \textbf{Operational meaning} & \textbf{Main internal components} & \textbf{Output artefact} \\
+\midrule
+Claim &
+Declares the scientific interpretation to be evaluated and checks whether the required observables are available. &
+Claim type, target entity and scale, permitted and blocked interpretations, and observability map. &
+Declared claim. \\
+\midrule
+Contract &
+Transforms the declared claim into an explicit evidence contract before inspecting final results. &
+Required evidence blocks, metrics, thresholds, null models, matched controls, multiplicity-control strategy, and discovery/hold-out design. &
+Evidence contract. \\
+\midrule
+Execution &
+Runs the resource-specific analyses and converts heterogeneous outputs into a common evidence representation. &
+Dataset adapters, analysis scripts, metric computation, uncertainty summaries, software revision, input identifiers, random seeds, and intermediate artefacts. &
+Typed evidence objects. \\
+\midrule
+Integration &
+Integrates the computed evidence without allowing compensation between required blocks. &
+Per-block decisions, criterion scores, false-discovery-rate control, unavailable-evidence flags, and evidence summaries. &
+Evidence summary. \\
+\midrule
+Report &
+Applies the final claim gate and produces the reproducible scientific interpretation. &
+Admitted claims, blocked claims, failure reasons, diagnostic scores, tables, figures, configuration files, and publication-freeze metadata. &
+Claim report. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Claim representation and evidence contract}
+\label{subsec:claim-contract}
+Let $\mathcal{M}$ denote a computational model, $\mathcal{D}$ an evaluation dataset, and $C$ the scientific claim made about their relationship. Conventional benchmarking typically estimates a predictive utility $U(\mathcal{M},\mathcal{D})$ and ranks models using that scalar. This is appropriate when $C$ is restricted to held-out prediction under a fixed protocol; it is insufficient when the interpretation states that $\mathcal{M}$ reproduces anatomical organisation, identifies directed dynamics, or represents a biological mechanism. Several models can provide similar predictions while encoding incompatible structures or relying on a common unobserved driver.
+
+MouseBrainBench addresses this problem by representing an evaluation task as:
+\[
+\mathcal{T}=\left(C,\mathcal{O},\mathcal{B},\mathcal{N},\mathcal{R},\mathcal{P}\right),
+\]
+where $\mathcal{O}$ contains the observable quantities, $\mathcal{B}$ is the set of evidence blocks required by the claim, $\mathcal{N}$ defines the null and alternative models, $\mathcal{R}$ contains the decision rules, and $\mathcal{P}$ records provenance. A task is evaluable only when the quantities needed by its evidence blocks are observable in $\mathcal{D}$. The framework does not infer missing anatomical or interventional evidence from predictive performance. An unevaluable block is reported as missing evidence and the corresponding claim remains blocked. The claim therefore determines the required evidence, rather than the evidence determining the claim after the evaluation.
+
+To preserve the correspondence between evidence and interpretation, every evaluation is associated with a publication freeze that records the declared claim, evidence blocks, endpoints, controls, thresholds, software versions, and provenance before the final interpretation is reported. The publication freeze documents the reported configuration and decisions, permitting later comparison with the evidence contract. It is not an immutable preregistration or a guarantee against post-hoc changes; the MICrONS endpoint, in particular, was selected in discovery before evaluation in the internal hold-out windows.
+
+The evidence contract is instantiated in the present study through four claim classes, each corresponding to a distinct scientific interpretation and its associated evidential requirements. A \emph{predictive claim} states that a model improves held-out neural-response prediction over declared baselines. A \emph{reproducibility claim} states that an empirical target is stable across repeated stimuli, partitions, sessions, or animals. A \emph{structure--function claim} states that a structural relation remains associated with a functional descriptor after relevant anatomical controls. A \emph{mechanistic-identifiability claim} additionally requires the proposed topology and direction to be distinguishable from plausible alternatives. These claim classes can be related by their evidential requirements rather than by a universal quality hierarchy. A useful predictor need not recover a circuit, while a reproducible local structure--function association may remain insufficient to support a mechanistic interpretation.
+
+The scope of digital-twin terminology follows the same rule. An individual whole-brain twin would require specific observations, including entity-specific calibration, sufficiently broad structure and dynamics, repeated state estimation, and validation under perturbations. None of the resources considered in this work provides those observations. Consequently, the current framework can audit partial digital representations, but it cannot promote them to a complete or behavioural mouse brain twin.
+
+Table~\ref{tab:claim-gate-semantics} summarises the claim-level semantics used in the present manuscript. Its topology and direction rows are component diagnostics of the mechanistic-identifiability class, while its last row denotes stronger interpretations excluded from the four evaluated classes. Its purpose is to make explicit that MouseBrainBench is not a scalar ranking method: each claim type has its own evidence requirement, and unsupported interpretations remain blocked even when another block performs well.
+
+\begin{table}[tp]
+\caption{Claim semantics implemented by MouseBrainBench in the present study. The same empirical result can support one claim while blocking a stronger one.}
+\label{tab:claim-gate-semantics}
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.4cm}Y@{}}
+\toprule
+Claim type & Required evidence & Current role in the manuscript & Admitted interpretation \\
+\midrule
+Predictive adequacy & Improvement over declared prediction baselines under a fixed protocol. & Static and Dynamic Sensorium provide bounded predictive evidence. & The model is useful for the declared predictive task, not necessarily mechanistic. \\
+Empirical reproducibility & Stable empirical target across repeated stimuli, partitions, sessions, or animals. & \acs{vbn} and Sensorium provide reliability checks. & The target can be evaluated reproducibly under the selected protocol. \\
+Topology specificity & Proposed structure outperforms disconnected, permuted, or otherwise plausible alternatives. & \acs{vbn} blocks this claim for the tested target. & Reproducibility alone is not promoted to anatomical validation. \\
+Directed identifiability & Directional evidence exceeds transposed or non-directed alternatives when direction is observable. & \acs{vbn} and Dynamic Sensorium do not support a strong directed claim. & Temporal or directed mechanism remains blocked. \\
+Local structure--function association & Connected pairs exceed non-connected controls after matched nuisance controls, multiplicity correction, and hold-out support. & \acs{microns} provides the main positive empirical case. & Positive descriptive local contrast across the analysed windows; complete matching remains unverified. \\
+Causal or whole-brain digital twin & Intervention-level evidence, broad entity-specific structure and dynamics, and validation across the intended operating range. & Not provided by the present resources. & Causal, behavioural, and whole-brain digital-twin claims remain blocked. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Non-compensatory decision model}
+\label{subsec:decision-model}
+
+The decision rule is intentionally simple and is not presented as a novel aggregation algorithm. Its purpose is to provide a falsifiable benchmark semantics: if a declared interpretation requires several non-interchangeable evidence blocks, failure or unavailability of one required block cannot be offset by a strong value in another. The empirical contribution is therefore evaluated through controlled failure modes and cross-resource cases rather than through mathematical complexity of the conjunction itself.
+
+
+
+
+The evidence contract defined in Section~\ref{subsec:claim-contract} is evaluated through a non-compensatory decision model. Each declared claim activates a specific set of evidence blocks, and every block is assessed independently before the final claim decision is made. Consequently, evidence supporting one aspect of a model cannot compensate for missing evidence required by another.
+
+The evidence blocks depend on the scientific claim under evaluation. For a mechanistic-identifiability claim, the required evidence comprises reproducibility, topology specificity, and directed identifiability. Predictive claims additionally evaluate held-out performance, empirical reliability, and out-of-distribution behaviour. Local structure--function claims require matched anatomical controls, multiplicity correction, and non-overlapping internal hold-out validation. Computational cost is recorded as an engineering property, but it is never allowed to substitute for missing biological evidence.
+
+Each evidence block is evaluated through one or more criteria, each associated with a predefined threshold and decision direction. For criterion $j$ in block $i$, let $x_{ij}$ denote the observed value, $t_{ij}$ the corresponding threshold, and $d_{ij}$ the comparison direction. Criterion passage is defined as
+
+\[
+p_{ij}=\mathbb{I}\!\left[x_{ij}\ d_{ij}\ t_{ij}\right].
+\]
+
+For criteria with positive thresholds in which larger values represent stronger evidence, the corresponding diagnostic score is
+
+\[
+s_{ij}=\min\!\left(1,\max\!\left(0,\frac{x_{ij}}{t_{ij}}\right)\right).
+\]
+
+For positive thresholds when smaller values indicate stronger evidence, the clipped inverse ratio $t_{ij}/x_{ij}$ is used for $x_{ij}>0$; for $x_{ij}\leq 0$ the binary passage indicator is used. Zero-threshold criteria also receive a score of one if they pass and zero otherwise. The reported configurations use nonempty blocks and finite statistics; missing required evidence is not treated as a successful criterion. The descriptive score of evidence block $i$ is
+
+\[
+S_i=\frac{1}{n_i}\sum_{j=1}^{n_i}s_{ij},
+\]
+
+whereas block passage is
+
+\[
+P_i=\bigwedge_j p_{ij}.
+\]
+
+For a claim requiring $m$ evidence blocks, the \ac{mis} and the final decision are
+
+\[
+M=\frac{1}{m}\sum_{i=1}^{m}S_i,
+\qquad
+P_{\mathrm{MIS}}=\bigwedge_{i=1}^{m}P_i.
+\]
+
+Although termed the \ac{mis}, the same diagnostic formulation is used for all claim configurations by averaging only the evidence blocks required for the declared claim. The distinction between $M$ and $P_{\mathrm{MIS}}$ is central to the framework. The continuous score identifies weak evidence blocks and supports threshold-sensitivity analyses, but it is not evidence that can be exchanged across blocks. A high reproducibility score cannot compensate for a topology that performs no better than a permuted graph, and a resolvable lead--lag signature cannot compensate for failure to distinguish the proposed anatomical organisation. The final decision is therefore conjunctive, whereas the score remains purely diagnostic. This prevents the numerical average from becoming an unsupported ranking of mechanistic evidence.
+
+Null models are selected according to the scientific claim under evaluation. Permuted and disconnected graphs assess whether structural organisation contributes beyond generic activity, whereas transposed graphs evaluate directed interactions when temporal direction is observable. Mean-response, scrambled-stimulus, and transparent temporal baselines evaluate predictive performance, while random, distance-matched, and degree-matched non-connected pairs assess local structure--function associations. The null models are designed to remove selected properties while controlling selected nuisances. Their adequacy is conditional on the assumptions and coverage of the specific comparison; they need not represent all plausible alternatives.
+
+\subsection{Software architecture and reproducible execution}
+\label{subsec:software-workflow}
+The software architecture follows the same five-stage workflow introduced in Fig.~\ref{fig:framework-workflow}. A claim configuration first specifies the intended scientific interpretation, observable quantities, and permitted conclusions. The evidence contract then defines the required evidence blocks, thresholds, null models, matched controls, multiplicity-control strategy, and discovery/hold-out design. Resource-specific adapters execute the corresponding analyses and convert heterogeneous outputs into typed evidence objects while preserving their provenance. The integration layer then applies the non-compensatory decision model to the computed evidence. Finally, the claim gate produces both a diagnostic report and the associated admitted and blocked scientific interpretations.
+
+The implementation deliberately separates resource-specific computation from claim evaluation. Dataset adapters encapsulate \ac{vbn}, Static and Dynamic Sensorium, and \ac{microns} without modifying their original semantics, whereas the validation layer operates on a common representation of evidence blocks rather than on resource-specific formats. This separation allows new datasets, simulators, or benchmark protocols to be incorporated through additional adapters without changing the definition of existing claims or their evaluation rules.
+
+The resource-specific workflows produce machine-readable evidence artefacts and associated configurations recording the statistical results, criteria, sample counts, seeds and data identifiers where available. The publication-freeze module summarises selected benchmark artefacts without recalculating the primary statistics. The later synthetic extension is stored separately with its script, experimental design and per-run records. These files support verification of the reported values; the summary is not a cryptographic seal or an immutable record.
+
+The modular architecture also explains the role assigned to each evaluation resource. Synthetic systems are used to validate the semantics of the decision model under known truth. \ac{vbn} provides a reproducible real-data negative mechanistic control. Static and Dynamic Sensorium contribute bounded predictive evidence without supporting anatomical or mechanistic interpretations. \ac{microns} supplies the co-registered structural and functional observations required for the bounded local structure--function validation case.
+These resources therefore constitute complementary evidence within a common claim-aware validation framework rather than interchangeable measurements of the same biological system.
+
+
+\subsection{Installation, verification and practical comparison}
+\label{subsec:installation}
+MouseBrainBench version 0.6.0 is a Python package requiring Python 3.11 or later. The source revision and the editorial calibration package are available through the repository identified in the Information Sharing Statement. After cloning the repository and checking out the documented revision, the core package can be installed from the repository root with \verb|python -m pip install -e .|. A minimal verification run is available through the \verb|mousebrainbench-synthetic-mis| command; the output is a machine-readable JSON report. The optional development dependencies can be installed with \verb|python -m pip install -e ".[dev]"|. The neuroscience-specific test suite has passed 66 tests at the baseline revision; ten historical cognitive-organism test files were excluded because they require a separate optional dependency. The supplied CMPB calibration verifier also reproduces the 1,200 additional frozen runs, including their stored decisions and numerical statistics. The exact scope and exclusions of these checks are recorded alongside the scripts. Dataset acquisition is separate from installation; the corresponding acquisition instructions, identifiers, and external access conditions are documented in the repository. The original MICrONS cohort exports are required for an exact matching-support audit.
+
+The comparison in Table~\ref{tab:positioning} is a functional comparison, not a head-to-head runtime or accuracy ranking of software packages. BMTK and TVB generate model dynamics; Sensorium provides a standard predictive task. MouseBrainBench complements these tools by implementing resource-specific control comparisons and reporting reproducibility, prediction, topology and direction as distinct numerical outcomes. Its practical advantage is the integration of these checks into one documented workflow; the present experiments do not establish superiority over other packages. Section~\ref{sec:evaluation} reports comparisons among candidate models and controls, not a new state-of-the-art neural predictor.
+
+\section{Experimental evaluation}
+\label{sec:evaluation}
+
+Several experiments have been carried out to evaluate the viability and
+scientific usefulness of MouseBrainBench. The objective is not to rank
+heterogeneous datasets or to claim that they jointly describe one complete mouse
+brain. The objective is to test whether the framework can distinguish different
+kinds of evidence and block interpretations that are not supported by the
+available data.
+
+The evaluation is organised around three research questions. \textbf{RQ1} asks
+whether the non-compensatory decision rule behaves as specified on truth-assisted synthetic inputs and
+rejects the designed incomplete cases and the tested Allen alternatives. \textbf{RQ2} asks whether the
+framework preserves useful predictive evidence while preventing its promotion to
+anatomical or causal interpretation. \textbf{RQ3} asks whether the same audit can
+admit a positive structure--function result when the endpoint survives matched
+controls and two non-overlapping internal hold-out windows. Table
+\ref{tab:experimental-matrix} summarizes the resources, experimental units,
+comparisons, and intended decisions.
+
+\begin{table}[t]
+\centering
+\caption{Experimental matrix used to evaluate the three research questions. The
+resources are assigned different evidential roles and are not pooled as if they
+were repeated measurements of one system.}
+\label{tab:experimental-matrix}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}p{0.8cm}p{2.6cm}p{2.7cm}X X@{}}
+\toprule
+RQ & Resource and scale & Experimental units & Main comparisons & Decision target \\
+\midrule
+RQ1 & Synthetic calibration and generator extension & 108 finite-suite runs + 1200 operating-characteristic runs & Canonical failure modes; noise/sample-size surface; topology/direction-strength surface; structurally distinct linear state-space generator & Passage and withholding under designed conditions and sensitivity to noise and candidate strength \\
+RQ1 & Allen Visual Behavior Neuropixels & 20 sessions for reproducibility and topology, plus 21 sessions for direction & Cross-mouse and split-half stability, permuted and disconnected topology, latency and lead--lag nulls & Reproducible target without unsupported topology or direction \\
+RQ2 & Static Sensorium & 7 validation mice and 5 repeated-test mice & Mean response, ridge predictors, scrambled stimulus, empirical reliability, and topographic null & Predictive and partial structural evidence kept separate from mechanism \\
+RQ2 & Dynamic Sensorium & 5 current and 5 legacy out-of-distribution mice & Mean response, temporal filterbank, temporal SVD, random features, MLP, and bounded official-stack run & Paired predictive gain and software interoperability without leaderboard claims \\
+RQ3 & MICRONS CAVE & 2991 units, 6575 synapses, 5943 unique connected directed pairs & Random, distance-matched, and degree-matched non-connected pairs, with discovery plus two hold-outs & Internally reproduced local observational structure--function association \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+The role of each experiment in the evaluation is also fixed at this
+point of the evaluation. The synthetic systems, Allen negative control, and
+Sensorium analyses are framework-validation experiments: they test whether the
+audit preserves prediction, reproducibility, topology, or direction only when the
+corresponding evidence is observable. They are not pooled as biological evidence
+for a single model. In the \acs{microns} experiment, the discovery window is used
+for a narrower purpose. It diagnoses the failure of a broad aggregate
+structure--function endpoint after distance matching and fixes the more specific
+`all-pairs/readout-location' endpoint. The two subsequent windows are then used
+as non-overlapping internal hold-outs. Therefore, discovery values are reported
+for continuity and effect-size description, while the hold-out support for
+the biological endpoint comes from the two non-overlapping hold-out windows and
+the unit-cluster stability analysis. This design avoids presenting the stratified
+search as if all positive subgroups were independent biological discoveries.
+
+All thresholds, random seeds, cohort definitions, and criterion directions were
+stored in benchmark configurations. Analyses were performed at the level of the
+biological unit appropriate to each resource: session or mouse for population
+recordings, and neuron-clustered resampling for connectomic pairs. Negative
+results were retained because they test whether the framework blocks an
+unsupported interpretation. The experiments therefore contain both passage and
+failure by design.
+
+
+\subsection{RQ1: truth-assisted verification and the Allen negative control}
+\label{subsec:rq1-known-truth-allen}
+
+The first part of RQ1 uses four controlled systems containing 24 sessions, six
+regions, and 24 temporal samples per session. Regional activity is generated
+from Gaussian temporal profiles. A directed system introduces a latency shift
+of 0.08 time units per region together with region-specific changes in amplitude
+and width. Session noise has standard deviation 0.08, while independent
+additional odd--even perturbations have standard deviation
+0.04. Both perturbed versions share the same noisy session; their correlation is an internal stability statistic, not an independent split-half reliability estimate. Fixed seeds 11, 23, 31, and 43 identify the directed-truth, common-drive,
+topology-without-direction, and direction-without-topology systems.
+
+Reproducibility is quantified by the median correlation between each session
+and the mean of the evaluated sessions (including that session), the median odd--even perturbation correlation, and the fraction of
+sessions exceeding the 95th percentile of 200 within-session region
+permutations. Topology specificity compares the candidate model with 100
+region-permuted predictions and a disconnected template. Direction is evaluated
+using a peak-latency fraction calculated from the noiseless generating template; the same fraction is used in both directional criteria. Candidate predictions are also constructed from the generating template or the disconnected template, not estimated from held-out observations. These truth-assisted quantities verify the decision logic given stipulated inputs; they do not measure recovery of direction or connectivity from noisy data. These systems
+isolate complementary failure modes: common drive produces stable activity
+without regional organisation. Topology without direction contains structured
+regional amplitudes with simultaneous peaks. Direction without topology
+contains staggered peaks while the candidate does not outperform the
+disconnected alternative. Only the directed-truth system is expected to pass
+all blocks.
+
+To move beyond the four canonical single-seed cases, an expanded synthetic
+calibration was executed over 12 seeds for nine predefined regimes (108 runs in
+total). Four regimes represent complete mechanistic truth under clean, noisy,
+low-sample, and deliberately low-signal-to-noise conditions. Five regimes
+represent incomplete mechanisms: high-reproducibility common drive, topology
+without direction, direction without topology, prediction without true
+topology, and noisy common drive. The same evidence blocks and thresholds are
+applied without per-regime retuning. This extension estimates operating
+behaviour within the declared synthetic family; it is not presented as universal
+calibration over all possible generative models.
+
+The observed decisions followed that expectation. The directed system passed
+reproducibility, topology, and direction, obtaining $M=1.000$. The common-drive
+system was highly reproducible but failed topology and direction
+($M=0.333$). The topology-only system passed reproducibility and topology but
+failed direction ($M=0.667$). The direction-only system contained temporal
+information but failed topology specificity ($M=0.719$). In the directed case,
+median cross-session and split-half correlations were 0.988 and 0.994. Candidate
+prediction exceeded the median permuted prediction by 0.783 and the
+disconnected prediction by 0.916. Every regional pair had resolvable
+latency. By contrast, the common-drive system reached cross-session correlation
+0.962 while its candidate prediction was 0.0009 worse than the permutation
+median and 0.0032 worse than the disconnected control. These cases demonstrate
+why the continuous \acs{mis} cannot replace the conjunctive decision: partial scores
+locate a failure but do not constitute a ranking of mechanistic truth.
+
+Across the expanded 108-run suite, 48 runs represented complete mechanisms and
+60 represented incomplete mechanisms. The conjunctive gate produced no false
+mechanistic admissions among the 60 incomplete cases. It admitted all 12 clean
+directed, 12 noisy directed, and 12 low-sample directed runs. In the deliberately
+low-signal-to-noise directed regime, only 4 of 12 runs passed: the reproducibility
+block failed in eight runs while topology specificity and directed identifiability
+remained positive. The finite-suite false-admission rate was therefore $0/60$,
+and the false-withholding rate among complete mechanisms was $8/48=16.7\%$.
+These rates quantify the conservative operating trade-off for the scenario labels and truth-assisted inputs in the declared synthetic family; they are not estimates of false causal discovery or blind mechanism recovery.
+
+
+Two continuous calibration extensions were then evaluated without condition-specific retuning. First, the complete Gaussian mechanism was evaluated over four sample sizes (8, 12, 24, and 36 sessions) and seven observation-noise levels (standard deviations 0.04, 0.08, 0.16, 0.24, 0.32, 0.48, and 0.64), with 12 seeds per condition. This produced 336 runs. Second, directional strength and topology-candidate strength were varied independently. The per-region latency increment took values 0, 0.01, 0.02, 0.04, 0.06, and 0.08, while the candidate topology strength $\alpha$ took values 0, 0.10, 0.25, 0.50, 0.75, and 1.00. The noiseless candidate template was defined as $P_{\alpha}=P_{0}+\alpha(P_{1}-P_{0})$, where $P_{0}$ is the disconnected template and $P_{1}$ is the full generating template. Independent Gaussian prediction noise (standard deviation $0.25$ times the observation-noise standard deviation) was then added to the candidate. With 24 sessions, observation-noise standard deviation 0.08, and 12 seeds, this surface contributed 432 runs. A zero latency increment removes directed timing; $\alpha=0$ sets the candidate template to the disconnected template before prediction noise is added. The same block thresholds used by the Gaussian benchmark were retained. Each Gaussian-extension run used 200 within-session null permutations and 100 topology permutations.
+
+A second generator family was introduced to test whether the qualitative decision behaviour depended on the Gaussian pulse construction. This generator is a six-node stochastic linear state-space system,
+\[
+x_t = A x_{t-1} + B u_t + \varepsilon_t,
+\]
+with a repeated exogenous input $u_t$ and Gaussian process noise $\varepsilon_t$. Four regimes were defined for this second generator family: a directed chain, common drive, undirected topology, and a direction-without-topology-candidate condition. The directed and undirected systems use recurrent coupling, whereas common drive is produced by a shared exogenous input. In the direction-without-topology condition the data retain directed propagation but the topology candidate is deliberately collapsed to the disconnected model. Three sample sizes (8, 16, and 24 sessions), three noise levels (0.05, 0.15, and 0.30), and 12 seeds give 432 runs. Reproducibility uses the same thresholds as the Gaussian family, with 100 within-session null permutations and the same within-sample reference and shared-noise perturbation construction. Topology specificity requires the candidate one-step prediction to exceed both the median node-permuted and disconnected alternatives by 0.05 and to outperform at least 95\% of permutations. Direction requires a median one-step prediction advantage above 0.02 of the true generating matrix over its transpose and at least 75\% of the known off-diagonal edges to favour their true direction in lagged correlations of the session mean. The one-step predictions use the observed previous state, the true input coupling $B$ and the supplied input $u_t$; the topology candidate is the generating matrix $A$ except in the deliberately disconnected-candidate condition. Thus the directional comparison uses $A$ even in that condition, and the direction statistic is restricted to known edges. These oracle-assisted comparisons do not fit or infer the network from observations. The generator-specific statistics are not pooled numerically with the Gaussian latency statistics; only criterion passage has common semantics.
+
+The continuous calibration surfaces make the operating boundary more explicit. Across the 336 complete-mechanism noise/sample-size runs, 287 were admitted. All 12 seeds passed for every sample size up to observation-noise standard deviation 0.32. At noise 0.48, 47 of 48 runs passed, whereas at noise 0.64 none of the 48 runs passed because the reproducibility block failed while topology and direction remained positive. Increasing the number of sessions did not rescue this deliberately extreme noise regime under the fixed reproducibility thresholds.
+
+The topology/direction-strength surface produced a complementary boundary. No run with zero latency increment was admitted (0/72), and no run with a nonzero latency increment but a topology-candidate strength of $\alpha=0$ was admitted (0/60). When both quantities were nonzero, 267 of 300 runs passed. The remaining failures were concentrated at the weakest effects: with latency increment 0.01, topology strength 0.25 passed in 3 of 12 seeds and strengths of 0.50 or greater passed in all seeds; with latency increment 0.02, topology strength 0.10 passed in 0 of 12 seeds and strengths of 0.25 or greater passed in all seeds. At latency increments of 0.04 or greater, every nonzero topology-strength condition passed. Figure~\ref{fig:continuous-calibration} therefore reports the passage boundary of the specified synthetic criteria rather than a single favourable operating point.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figures/Fig2a.pdf}\\[0.35em]
+  \includegraphics[width=0.62\textwidth]{figures/Fig2b.pdf}
+  \caption{Continuous synthetic calibration. Top: admission rate for a complete Gaussian mechanism across sample size and observation noise (12 seeds per cell). Bottom: admission rate across per-region latency increment and candidate topology strength $\alpha$ at 24 sessions and observation-noise standard deviation 0.08 (12 seeds per cell). Zero latency removes directed timing; $\alpha=0$ sets the noiseless candidate template to the disconnected template.}
+  \label{fig:continuous-calibration}
+\end{figure}
+
+The structurally distinct state-space generator produced the same qualitative separation without reusing the Gaussian pulse construction. The directed chain was admitted in 72 of 108 runs: every run at noise 0.05 and 0.15 passed, whereas all 36 runs at noise 0.30 were withheld because reproducibility failed while topology and direction continued to pass. None of the 324 incomplete-mechanism runs was admitted. Common drive preserved reproducibility but failed topology and direction in every run; undirected topology passed the topology block but failed direction in every run; and the direction-without-topology-candidate condition passed direction but failed topology in every run. Table~\ref{tab:independent-generator} summarises these outcomes. This experiment checks the behaviour of the block semantics in a second, truth-assisted generator family; it does not demonstrate recovery of unknown edges or transport of thresholds to observational data.
+
+\begin{table}[tp]
+\centering
+\caption{Structurally distinct state-space generator extension. Each scenario contains 108 runs (3 sample sizes $\times$ 3 noise levels $\times$ 12 seeds). Admission requires simultaneous passage of reproducibility, topology, and direction.}
+\label{tab:independent-generator}
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}ccccY@{}}
+\toprule
+Scenario & Admitted & Repro. & Topology & Direction & Interpretation \\
+\midrule
+Directed chain & 72/108 & 72/108 & 108/108 & 108/108 & All stipulated criteria pass at low and moderate noise; high-noise runs are withheld by reproducibility. \\
+Common drive & 0/108 & 108/108 & 0/108 & 0/108 & Stable shared input is not promoted to topology or direction. \\
+Undirected topology & 0/108 & 72/108 & 108/108 & 0/108 & Structural coupling is retained while directed interpretation remains blocked. \\
+Direction without topology candidate & 0/108 & 72/108 & 0/108 & 108/108 & Directed temporal evidence cannot compensate for an unsupported topology candidate. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The second part of RQ1 examines whether the same rule remains conservative on a
+real and strongly reproducible resource. Allen \ac{vbn}
+artefacts were aggregated into regional population responses using fixed
+windows and preprocessing. The reproducibility analysis contained 20 successful
+sessions. The topology analysis used 20 sessions from 20 unique mice, and the
+direction analysis used 21 sessions from 19 mice. The reproducibility block
+required median cross-mouse correlation above 0.50, median split-half
+correlation above 0.70, and at least half of sessions above their own
+95th-percentile null. The topology block required the Allen-informed candidate
+to improve by more than 0.05 over both the median permutation and a disconnected
+model, outperform at least 95\% of permutations, and retain a positive paired
+bootstrap lower bound. Direction required stable latency ordering, a sufficient
+fraction of resolvable regional pairs, and lead--lag statistics above matched
+nulls.
+
+Allen produced the intended real negative control. Median cross-mouse
+correlation was 0.891, median split-half correlation was 0.990, and 75\% of
+sessions exceeded their own null. All reproducibility criteria passed. The
+topological conclusion was the opposite. The Allen-informed candidate performed
+0.0054 worse than the median permutation, outperformed only 21\% of
+permutations, and improved by only 0.0035 over the disconnected model. None of
+the topology criteria passed and the block score was 0.073. Median cross-mouse
+and split-half latency agreement, the fraction above the latency null, the
+resolvable-pair fraction, and the nonzero lead--lag fraction were all zero under
+their operational definitions. The complete \acs{mis} was 0.358 and the decision was
+\path{reproducible_target_without_mechanistic_identifiability}.
+
+This outcome was stable when all Allen thresholds were multiplied by 0.75,
+1.00, and 1.25. Reproducibility passed and both mechanistic blocks failed in
+every condition. The experiment does not establish that the visual system lacks
+directed organisation. It establishes that the selected population target and
+model comparison do not identify that organisation. RQ1 shows that the rule behaves as specified on the designed truth-assisted synthetic inputs and that the tested Allen target fails the topology and direction criteria despite reproducibility. This is not a demonstration of mechanism recovery from observations.
+
+\subsection{RQ2: predictive evidence in Static and Dynamic Sensorium}
+\label{subsec:rq2-sensorium}
+
+Static Sensorium was evaluated on seven validation mice and five mice with
+repeated test stimuli. Neural responses were compared with a
+stimulus-independent mean response, ridge regression over image features, and
+ridge regression over image and behavioural covariates. A scrambled-stimulus
+control preserved response distributions while breaking stimulus--response
+assignment. Pearson correlation was computed on held-out observations and
+summarized at mouse level. Repeated stimuli supplied an empirical reliability
+estimate. Tiers without repetitions were not assigned an inferred reliability
+value. A separate topographic analysis tested whether similarity in response
+descriptors varied systematically with recorded spatial organisation. Its
+Spearman association and effect over a matched null were retained as partial
+structural evidence, not interpreted as synaptic connectivity.
+
+Across the seven validation mice, median best correlation was 0.328, median
+improvement over mean response was 0.102, and median improvement over the
+scrambled-stimulus control was 0.077. In the five repeated-test mice, median
+reliability was 0.642 and median best predictive correlation was 0.341.
+Improvements over mean response and scrambled stimulus were 0.095 and 0.068.
+The topographic constraint passed in all five datasets, with median Spearman
+association 0.177 and median effect over its null 0.178. Reliability and
+topographic evidence passed all six combinations obtained from reliability
+thresholds 0.50 or 0.60 and topographic thresholds 0.05, 0.10, or 0.15. Passage
+failed when the reliability threshold was raised to 0.70. This result is
+informative but bounded: stimulus-aware models predict held-out responses and
+partial topographic evidence is stable, while synaptic topology and causal
+direction remain unobserved.
+
+Dynamic Sensorium tested whether that distinction survives a more demanding
+temporal task. Five current public mice and five legacy out-of-distribution mice
+were evaluated with seven model families: mean response, summary features,
+temporal filterbank, temporal \ac{svd}, random features, a compact PyTorch
+\ac{mlp}, and a bounded model
+instantiated through the official Sensorium loader and model factory. Models
+were compared within mouse so that between-animal differences could not be
+mistaken for architectural gains. The transparent temporal baselines provide an
+interpretable intermediate comparison: the filterbank represents finite temporal
+kernels, while temporal \acs{svd} estimates a low-rank temporal subspace. Random
+features test whether nonlinear expansion alone explains an improvement, and
+the \acs{mlp} tests a compact learned nonlinear mapping.
+
+Best mouse-level correlations ranged from 0.427 to 0.526 in the current cohort.
+The temporal filterbank won one mouse, temporal \acs{svd} won two, and the \acs{mlp} won
+two. The filterbank improved over mean response in all five mice with median
+gain 0.031. The \acs{mlp} median gain over mean response was 0.043, but its median
+advantage over temporal \acs{svd} was only 0.0039. In the legacy out-of-distribution
+cohort, the corresponding gains were 0.036 and 0.0022. At a required minimum
+effect of 0.01, the \acs{mlp} surpassed temporal \acs{svd} in only one of five mice in each
+cohort. Increased complexity therefore improved the simple baseline more
+consistently than it improved a serious transparent temporal model.
+
+The bounded official-architecture run completed through the official Sensorium
+loader and model factory for five mice, with correlations from 0.011 to 0.035
+under a deliberately restricted training budget. These values are neither
+evidence against the official architecture nor a competitive baseline. Their
+role is to verify that data loading, model construction, training, and
+evaluation execute within the MouseBrainBench environment. The audit marks this
+artefact as an interoperability control and blocks state-of-the-art or
+leaderboard-equivalent interpretations because the published training budget
+and protocol were not reproduced.
+
+RQ2 is also answered positively, although not by obtaining a new leading
+predictor. MouseBrainBench preserves prediction, repeat reliability,
+out-of-distribution behaviour, and topographic association as separate outcomes.
+It identifies when a neural model improves a transparent baseline and when that
+gain becomes marginal after a stronger temporal comparison. None of these
+results is allowed to satisfy the missing synaptic or interventional evidence.
+
+The robustness and ablation analyses in Fig.~\ref{fig:sensitivity-ablation}
+examine whether these decisions depend on a single favourable threshold or on a
+weak comparator. For Allen, multiplying every criterion threshold by 0.75,
+1.00, or 1.25 leaves the block pattern unchanged: reproducibility passes while
+topology and direction fail. For Static Sensorium, the topographic criterion
+passes throughout the tested range, whereas the combined partial-positive gate
+fails when required reliability rises from 0.60 to 0.70. The boundary is thus
+attributable to empirical response reliability rather than to re-selection of
+the topographic effect.
+
+\begin{figure}[tp]
+  \centering
+  \includegraphics[width=0.88\linewidth]{figures/Fig3.pdf}
+  \caption{Sensitivity and ablation results for Allen, Static
+  Sensorium, and Dynamic Sensorium. Solid lines denote the current cohort and
+  dashed lines the legacy out-of-distribution cohort.}
+  \label{fig:sensitivity-ablation}
+\end{figure}
+
+The Dynamic Sensorium panel provides an ablation over comparator strength and
+minimum effect. At zero or 0.002 required gain, the \acs{mlp} exceeds temporal \acs{svd} in
+three of five mice in each cohort. At 0.005 this falls to two mice, and at 0.010
+to one. By contrast, gains over mean response remain in four or five mice over
+the same range. The apparent neural-network advantage is therefore robust to a
+weak baseline but not to a stronger temporal decomposition. This result is not
+used to reject the \acs{mlp}. It establishes the narrower conclusion that model
+complexity alone is not the source of the predictive evidence and that claims
+of architectural superiority depend materially on the comparator and minimum
+effect selected.
+
+\subsection{RQ3: MICRONS structure--function validation and cross-regime synthesis}
+\label{subsec:rq3-microns}
+
+\acs{microns} supplies the local co-registration required for a positive
+structure--function test. Data were queried from the public
+\path{minnie65_public} \ac{cave} stack. Functional descriptors were obtained from
+\path{digital_twin_properties_bcm_coreg_v4}, structural edges were
+queried at materialization version 1507, and acquisition artefacts recorded the
+datastack, table, materialization, offsets, limits, and source identifiers.
+Three non-overlapping ordered windows defined discovery and internal
+hold-out reproduction. Offset 0 provided 1000 usable units, offset 1000 provided
+992, and offset 2000 provided 999. Structural queries yielded 2267, 2161, and
+2147 synapses, corresponding to 2095, 1926, and 1922 unique connected directed
+pairs. The windows were evaluated separately rather than pooled before
+validation. They are internal windows from the same MICRONS resource and should
+not be interpreted as independent-animal replication.
+
+An initial discovery analysis compared connected pairs with random,
+distance-matched, and degree-matched non-connected pairs across multiple
+functional descriptors. Connected pairs were more similar than random and
+degree-matched controls, but the aggregate contrast did not survive distance
+matching. Since cortical distance affects both connection probability and
+functional organisation, this failure blocked the broad positive conclusion.
+The diagnostic result was retained and readout-location similarity was selected
+as a narrower endpoint before the hold-out windows were evaluated. This sequence changes the interpretation: the random control alone would have produced an overstated result,
+whereas the distance-matched gate forced a bounded claim that could be
+evaluated in predeclared non-overlapping hold-out windows.
+
+Random non-connected pairs estimated the unconditioned contrast. The matching routine samples non-connected pairs within distance bins or joint pre-/post-degree bins, with replacement when a pool is smaller than the required count. If a connected stratum has no corresponding non-connected pool, the implementation falls back to the full non-connected pool. The frozen summaries do not report the number of such fallbacks; therefore the distance- and degree-based contrasts should be understood as binned-control comparisons with potentially unmatched strata, not as verified exact matching. The effect $\Delta$ was defined as connected-pair
+similarity minus control-pair similarity. One-sided tests evaluated the
+declared positive direction, and the Benjamini--Hochberg procedure controlled
+the false discovery rate within each stratified family. Because one neuron can
+contribute to many pairs, uncertainty was estimated with 300 unit-cluster
+bootstrap samples using seed 71. Resampling units induces weights over the existing directed pair frame and accounts for neuron sharing in a stability analysis, but does not establish full dyadic inferential validity.
+
+The three cohorts jointly contained 2991 units, 6575 loaded synapses, and 5943
+unique connected directed pairs. Table~\ref{tab:microns-primary} reports the
+primary matched effects. The values $\Delta_d$ and $\Delta_k$ denote the
+difference between the mean readout-location similarity of connected directed
+pairs and the corresponding non-connected null intended to control distance or degree as described above.
+Positive values indicate that connected pairs are more similar under the
+reported functional descriptor. Readout-location similarity is a derived
+functional descriptor from the MICrONS digital-twin table and is normalised as
+a similarity score for comparison; it is not a direct causal measurement of
+synaptic influence. Distance-matched effects were 0.0215, 0.0210, and 0.0179
+in discovery, hold-out 1000, and hold-out 2000, with adjusted $q$ values of
+0.0076, 0.0070, and 0.0087. Degree-matched effects were 0.0403, 0.0380, and
+0.0286, with adjusted $q$ values of 0.0053, 0.0062, and 0.0083. The effect
+therefore retained its sign and approximate magnitude outside the window used
+to establish the endpoint.
+
+\begin{table}[t]
+\centering
+\caption{Internally reproduced MICRONS primary endpoint. $\Delta_d$ and $\Delta_k$ are differences between connected-pair readout-location similarity and non-connected nulls based on distance or degree bins (with the fallback described in the text); positive values indicate greater similarity among connected pairs. The readout-location descriptor is derived and must not be interpreted as causal evidence.}
+\label{tab:microns-primary}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Cohort & Units & Connected & $\Delta_d$ & $q_d$ & $\Delta_k$ & $q_k$ \\
+\midrule
+Discovery & 1000 & 2095 & 0.0215 & 0.0076 & 0.0403 & 0.0053 \\
+Hold-out 1000 & 992 & 1926 & 0.0210 & 0.0070 & 0.0380 & 0.0062 \\
+Hold-out 2000 & 999 & 1922 & 0.0179 & 0.0087 & 0.0286 & 0.0083 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Unit-cluster bootstrap stability intervals remained strictly positive in every
+cohort (Table~\ref{tab:microns-bootstrap}). Distance-matched lower bounds were
+0.0166, 0.0142, and 0.0115. Degree-matched lower bounds were 0.0349, 0.0321,
+and 0.0229. All 300 requested bootstrap samples were usable. Because directed
+pairs share neurons, these intervals are reported as a unit-cluster stability
+analysis and are not treated as if pairwise observations were independent. The
+discovery family contained 174 tests across descriptors and strata, of which
+28 were confirmed after false-discovery-rate correction. The hold-outs
+contained 162 and 174 tests, with 30 and 25 confirmed positives. These counts describe the multiplicity families and are not presented as independent biological discoveries. The reported $q$ values are nominal for the implemented pair-resampling tests: multiplicity adjustment does not itself resolve dyadic dependence or imperfect matching. The fixed readout-location endpoint is a descriptive local contrast reproduced across internal windows, conditional on the implemented controls.
+
+\begin{table}[t]
+\centering
+\caption{Unit-cluster bootstrap stability analysis for the MICRONS primary endpoint using 300 resamples per cohort. PI denotes a 95\% percentile interval. Intervals are reported as robustness summaries for neuron-sharing pair data, not as naive pair-level uncertainty estimates.}
+\label{tab:microns-bootstrap}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Cohort & Distance median & Distance 95\% PI & Degree median & Degree 95\% PI \\
+\midrule
+Discovery & 0.0218 & [0.0166, 0.0263] & 0.0405 & [0.0349, 0.0454] \\
+Hold-out 1000 & 0.0209 & [0.0142, 0.0263] & 0.0377 & [0.0321, 0.0431] \\
+Hold-out 2000 & 0.0181 & [0.0115, 0.0238] & 0.0287 & [0.0229, 0.0354] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \acs{microns} outcome is an internally reproduced local observational association, not a new
+wiring rule or a causal mechanism. Readout-location similarity may still covary
+with cell type, layer, cortical area, morphology, or developmental organisation.
+The distance- and degree-based controls address two major potential confounds, subject to binning and possible fallback, but do not exhaust the causal graph. Moreover, Ding et al. reported a substantially richer analysis of
+like-to-like connectivity using receptive fields, feature preference, and
+axon--dendrite geometry \citep{ding2025wiring}. The present result serves as a
+connectomic validation case for the audit: it shows that MouseBrainBench can admit a
+positive, internally reproduced claim without asserting priority over the
+underlying biological phenomenon.
+
+Table~\ref{tab:cross-regime-results} brings the complete evaluation together.
+The key outcome is not that one resource attains the highest score. The
+same executable logic represents complete synthetic passage, incomplete
+mechanistic systems, reproducible but non-identifying Allen activity,
+predictive Sensorium models, and a local positive \acs{microns} association without
+semantic promotion. Compared with a conventional evaluation that mainly reports
+prediction or reproducibility, this non-compensatory gate prevents Allen and
+Sensorium results from being promoted to mechanistic conclusions and restricts
+MICRONS to an internal local association. The publication freeze consequently admits those bounded
+interpretations while blocking a complete mouse-brain digital twin,
+state-of-the-art Sensorium prediction, causal identifiability, behavioural
+claims, and whole-brain extrapolation.
+
+\begin{table}[t]
+\centering
+\caption{Cross-regime outcomes produced by the same claim-aware audit. Positive
+evidence is retained without promoting it to a stronger interpretation.}
+\label{tab:cross-regime-results}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}p{2.4cm}p{3.3cm}p{3.3cm}X@{}}
+\toprule
+Case & Positive evidence & Failed or unavailable evidence & Admissible interpretation \\
+\midrule
+Synthetic directed truth & All reproducibility, topology, and direction blocks pass with $M=1.000$ & None under the designed mechanism & Passage of the stipulated truth-assisted criteria \\
+Synthetic incomplete cases & Strong partial scores ($M=0.333$--$0.719$) & At least one required topology or direction block fails & Diagnostic partial evidence with mechanistic passage rejected \\
+Allen VBN & Cross-mouse correlation 0.891 and split-half correlation 0.990 & Topology block 0.073, failed direction criteria, and complete MIS 0.358 & Reproducible population target without identified organisation \\
+Static Sensorium & Median best correlation 0.328, repeated-test reliability 0.642, and topographic association 0.177 & Reliability unavailable for non-repeated tiers, with no synaptic graph or causal direction & Predictive utility with partial reliability and topographic evidence \\
+Dynamic Sensorium & Best mouse-level correlations 0.427--0.526 and MLP median gain 0.043 over mean response & Small gain over temporal SVD (0.0039), while the bounded official run is not competitive & Temporal predictive evidence and verified software integration \\
+MICRONS & Distance-matched effects 0.0215, 0.0210, 0.0179 and positive clustered stability intervals in all cohorts & No intervention, same animal/resource, with residual cell-type, layer, area, and morphology confounding & Internally reproduced local observational structure--function association \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Lessons learned}
+\label{sec:discussion}
+The evaluation of MouseBrainBench addresses a narrower question than generic model credibility: whether claim-dependent validation can be made executable across heterogeneous mouse-brain resources without collapsing their evidential meanings. Prediction, reproducibility, anatomical plausibility, and mechanistic explanation answer different scientific questions and therefore require different evidence contracts. The experiments presented in this work illustrate how a claim-aware validation framework can preserve useful empirical results while preventing unsupported promotion to stronger biological interpretations.
+ 
+\subsection{Lessons from claim-aware validation}
+\label{subsec:benchmark-comparison}
+The first lesson from the experimental evaluation is that predictive performance and scientific interpretation should be evaluated separately. Predictive benchmarks such as Sensorium are designed to compare models on a common prediction task and therefore provide an appropriate measure of generalisation under a fixed evaluation protocol \citep{willeke2023retrospective,turishcheva2024retrospective}. MouseBrainBench complements
+these benchmarks by evaluating whether the available evidence is sufficient to support the scientific interpretation attached to an empirical result. Predictive accuracy becomes one evidence block within a broader validation process rather than the final validation criterion itself. Besides predictive performance, the framework evaluates empirical reproducibility, topology specificity, directed identifiability, and interventional observability whenever required by the declared contract. Consequently, the framework does not replace predictive leaderboards, but determines which scientific conclusions may legitimately be derived from them.
+
+Table~\ref{tab:conventional-comparison} summarises how claim-aware validation differs from conventional evaluation strategies. Its practical advantage is not achieving higher predictive performance, but ensuring that scientific interpretations remain proportional to the available evidence.
+
+\begin{table}[tp]
+\caption{Conceptual comparison between conventional evaluation and the MouseBrainBench audit.}
+\label{tab:conventional-comparison}
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.3cm}Y@{}}
+\toprule
+Evaluation approach & Typical acceptance signal & Risk for model interpretation & MouseBrainBench response \\
+\midrule
+Predictive leaderboard & High held-out correlation or likelihood. & A useful predictor can be described as mechanistic even when topology, direction, or controls are absent. & Prediction is retained as one block, but it cannot compensate for missing mechanistic evidence. \\
+Reproducibility-only validation & Stable empirical target or high split-half agreement. & A stable target can be mistaken for validation of the proposed anatomical model. & Reproducibility is necessary for some claims, but topology specificity and direction are evaluated separately. \\
+Random-null structure--function test & Connected pairs differ from randomly selected non-connected pairs. & Distance, degree, cell-type, or sampling structure can explain an apparent association. & Matched controls, false-discovery-rate correction, and internal hold-out windows are required for the reported \ac{microns} endpoint. \\
+MouseBrainBench audit & Required evidence blocks pass conjunctively under a declared contract. & The main residual risk is that the contract is incomplete for a future claim. & Admitted and blocked claims are reported together with controls, thresholds, provenance, and limitations. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+The second lesson concerns the role of simulation frameworks in MouseBrainBench. Mature platforms such as \acs{bmtk}, SONATA-compatible workflows, \acs{tvb}, and \ac{tvmb} provide robust infrastructures for constructing neural networks, executing simulations, and exchanging model descriptions \citep{dai2020bmtk,tvb2013,melozzi2017virtualmouse}. Their primary engineering objective is the generation and execution of computational models. By contrast, the central object in MouseBrainBench is the evidence contract that links model outputs to admissible scientific interpretations.
+This distinction has an important methodological consequence: a simulator can be incorporated into MouseBrainBench as a candidate model without reproducing its numerical engine, but successful execution alone is never interpreted as biological validation. The resulting predictions must still be evaluated against the observables, controls, and independent evidence required by the declared claim.
+
+A third lesson is that model credibility is inherently claim-dependent rather than absolute. This view is consistent with the broader verification, validation, and uncertainty-quantification literature, which evaluates model credibility in relation to its intended purpose rather than as a universal property \citep{asme2018vv40,oberkampf2010verification,sargent2013verification,riedmaier2021vvuq}. Likewise, digital-twin credibility frameworks emphasise intended use, lifecycle evidence, data provenance, and uncertainty instead of assuming that the digital-twin label alone guarantees fidelity \citep{jones2020digitaltwin,rasheed2020digitaltwin,fuller2020digitaltwin,shao2022credibility}.
+MouseBrainBench instantiates these established principles for \ac{ai}-based computational models of the mouse brain by mapping bounded interpretations to resource-specific evidence blocks, matched controls, and reproducible benchmark artefacts. The novelty claim is therefore domain-specific and experimental: one executable protocol is stress-tested across known-truth systems, a real reproducibility-only negative case, predictive benchmarks, and a bounded positive connectomic case. The framework does not provide a complete treatment of parameter or model-form uncertainty. Instead, it evaluates the uncertainties directly estimable from the available resources through threshold sensitivity analyses, matched null models, clustered bootstrap intervals, and internal hold-out validation.
+
+Taken together, these observations suggest four practical principles for claim-aware validation. First, the framework evaluates scientific claims rather than forcing heterogeneous models onto a single scalar leaderboard. Second, different forms of evidence retain their original semantics, so prediction, reproducibility, topology, directed identifiability, and structure--function association cannot compensate for one another. Third, negative outcomes remain scientifically informative because failed evidence blocks are reported together with successful ones rather than discarded during model development. Fourth, computational provenance is incorporated into the validation process through the publication freeze, which links software revisions, data identifiers, thresholds, and admitted interpretations. None of these principles is entirely new in isolation. The methodological contribution of MouseBrainBench lies in their integration into a single executable validation framework.
+
+A fourth lesson is that negative validation results can be scientifically informative. The Allen experiment demonstrates that high empirical reproducibility alone is insufficient to support mechanistic-identifiability claims. A conventional evaluation might interpret cross-mouse correlation of $0.891$ and split-half correlation of $0.990$ as evidence supporting a computational model. MouseBrainBench instead evaluates whether the proposed topology outperforms plausible alternatives and whether the available observations identify directed interactions. Under the declared contract, neither criterion is satisfied.
+This outcome does not contradict the biological organisation of the mouse visual system. Rather, it identifies an observational limitation: highly reproducible population dynamics do not uniquely determine the circuit that generated them. The negative result therefore becomes a scientifically meaningful outcome because it defines the boundary between reproducible observation and mechanistic interpretation.
+
+The Sensorium experiments illustrate the complementary lesson that predictive evidence remains scientifically valuable even when it cannot support stronger biological interpretations. Static and Dynamic Sensorium demonstrate that increasingly sophisticated models improve held-out neural-response prediction under appropriate evaluation protocols. These predictive gains constitute valid empirical evidence, but they do not imply that the internal variables of the model correspond to synapses, cell types, or causal neural mechanisms. By separating predictive performance from mechanistic evidence, MouseBrainBench allows the same model to be accepted as a useful predictor while rejecting unsupported mechanistic interpretations under the declared evidence contract.
+
+A further lesson concerns software interoperability. Successfully executing the official Sensorium data loader, model factory, and evaluation pipeline demonstrates that external software can be integrated reproducibly into MouseBrainBench. However, interoperability alone does not validate predictive performance. Because the official architecture was evaluated under a deliberately restricted local training budget, the resulting correlations are neither evidence against the model nor comparable with published competition results. The experiment therefore validates the integration pathway while preventing an engineering verification test from being interpreted as empirical evidence of predictive performance.
+
+The final lesson is that claim-aware validation should not only reject unsupported interpretations, but also admit positive scientific claims when the available evidence is sufficient. The \ac{microns} experiment demonstrates this capability by recovering a bounded local structure--function association that remains stable across two predefined internal hold-out cohorts and unit-cluster bootstrap analyses. The admitted interpretation is deliberately restricted to an internally reproduced local observational association rather than a causal mechanism or a new wiring rule.
+This conclusion is consistent with substantially richer connectomic analyses. Ding \emph{et al.} already demonstrated like-to-like connectivity using receptive-field organisation, feature preference, and axon-dendrite geometry \citep{ding2025wiring}. MouseBrainBench does not seek to extend those biological findings. Instead, the \ac{microns} experiment shows that a compact, predeclared claim-aware audit can recover a compatible local association while preserving an appropriately bounded scientific interpretation.
+
+The admitted claim remains intentionally bounded. Readout-location similarity may still covary with cortical area, cortical layer, cell class, developmental organisation, or unmeasured morphological features. Although distance- and degree-matched controls address two major sources of confounding, they do not exhaust the underlying causal graph. Likewise, the present analysis neither evaluates axon-dendrite opportunity at the resolution considered by Ding \emph{et al.}, nor manipulates individual synaptic connections, nor demonstrates that the observed edges are necessary for the reported functional descriptor. Consequently, the claim-aware audit admits only an internally reproduced local observational structure--function association while explicitly excluding causal or mechanistic interpretations.
+
+
+
+\subsection{Limitations and transferability}
+\label{subsec:validity-transfer}
+The first limitation concerns construct validity. The \ac{mis} operationalises mechanistic-identifiability claims through evidence blocks defined by the declared contract, but these blocks do not constitute a universal definition of biological mechanism. The criteria adopted here are appropriate for the regional temporal systems analysed in this study, whereas molecular pathways, biophysical cell models, or behavioural controllers would require different observables, controls, and competing hypotheses. Consequently, passing the claim gate indicates only that the predefined operational criteria have been satisfied. It does not establish that every scientifically plausible mechanism has been excluded. The continuous \ac{mis} therefore remains a diagnostic summary rather than a universal measure of scientific validity. Its principal contribution is methodological: it provides an explicit non-compensatory decision structure whose validation criteria and thresholds remain claim-dependent. Different application domains will therefore require different observables, controls, and decision criteria. External preregistration, independent application, and broader community evaluation will be necessary before the \ac{mis} can be regarded as a general validation standard.
+
+Internal and statistical validity are constrained by both the available controls and the structure of the available observations. In Allen, permutations and disconnected models remove selected organisational properties but cannot represent every latent circuit compatible with the observed population activity. In \ac{microns}, distance- and degree-matched controls substantially improve over random-pair comparisons, yet 
+other alternatives
+(e.g., cortical layer and axon-dendrite opportunity)
+may still confound the observed structure--function association. The aggregate analysis illustrates the importance of these remaining confounders: a positive random-pair contrast disappeared after distance matching, demonstrating that apparently positive associations can reflect spatial organisation rather than synaptic connectivity. Restricting the final claim to the internally reproduced predefined endpoint reduces this risk of overinterpretation, but does not justify a causal interpretation.
+
+The dependence structure of the data introduces additional statistical limitations. In \ac{microns}, directed pairs share neurons and therefore exhibit dyadic dependencies. The adopted unit-cluster bootstrap accounts for neuron sharing as a practical stability analysis rather than a complete treatment of network-dependent inference. Binned matching can revert to an unrestricted control pool for empty strata; the recorded summaries do not quantify this fallback. The positive contrasts and nominal adjusted values are therefore not evidence of fully adjusted statistical significance. Common-support coverage and sensitivity to excluding unmatched strata need to be established from the original cohort exports. Likewise, the three analysed cohorts are disjoint windows from the same animal rather than independent biological replicates. Several experiments, particularly Dynamic Sensorium, rely on relatively small cohorts, making medians and within-cohort comparisons more informative than asymptotic statistical claims. False-discovery-rate adjustment addresses multiplicity under the assumptions of the underlying tests but does not remove dependence or unmeasured confounding. Sensitivity analyses describe stability over the explored threshold ranges. Nevertheless, the explored parameter grid is necessarily finite and cannot replace systematic calibration or external preregistration.
+
+External validity is necessarily bounded by the scope of the present evaluation. The framework has been validated using complementary public resources describing the mouse visual system, with \ac{microns} further restricted to a local cortical volume from a single animal. Consequently, the current study does not support direct extrapolation to subcortical circuits, longitudinal disease progression, freely moving behaviour, closed-loop perturbation experiments, or subject-specific multimodal calibration. These limitations preclude whole-brain and individual digital-twin claims, and they also imply that the current evidence contracts and thresholds should not be transferred unchanged to different species, brain systems, or recording technologies.
+
+What can transfer beyond mouse neuroscience is the claim-aware validation grammar rather than the specific evidence contracts used in this study. Applying MouseBrainBench to a new domain requires defining the scientific claim, identifying the supporting observables, specifying non-compensatory evidence blocks, constructing claim-relevant controls, and documenting the resulting decision with complete computational provenance. The required evidence naturally depends on the application domain. Human neuroimaging may emphasise subject-level calibration and test-retest reliability, manufacturing may require sensor calibration and operating-envelope coverage, whereas climate or physiological models may replace synaptic topology with conservation laws or out-of-regime validation. The framework can represent these domain-specific evidence contracts, but scientific validity ultimately depends on domain experts defining appropriate observables, controls, thresholds, and admissible interpretations.
+
+The synthetic verification provides operating-characteristic evidence for stipulated inputs at three levels while remaining deliberately bounded. The original 108-run finite suite exposed false promotion and conservative withholding across named failure modes. The additional 768 Gaussian runs map a continuous operating boundary over sample size, observation noise, directional strength, and topology-candidate strength. The 432-run linear state-space extension then tests the same block semantics in a structurally different generator family. Across that second family, no incomplete mechanism was admitted, while complete directed chains were withheld only at the highest noise level because reproducibility failed. These results reduce dependence on one seed or one pulse generator for verifying the specified rule. However, the known templates, known state-space matrices and true-edge indices, in-sample references, and shared-noise perturbations make these truth-assisted verification experiments. Observationally equivalent mechanisms and hidden common drivers are not excluded by the tested alternatives; the results are not empirical false-positive rates for mechanism identification and do not make the \ac{mis} a calibrated statistical instrument. The generator families, thresholds, and effect grids remain author-defined; external preregistration, independently implemented generators, and application by other groups are still required before population-level error rates or community-standard thresholds can be claimed.
+
+Conjunctive decision rules have an intentional methodological cost. By requiring every evidence block associated with a claim to pass, they reduce the risk of promoting partial evidence to stronger scientific interpretations while increasing the possibility that scientifically plausible claims remain unsupported when one required source of evidence is unavailable. MouseBrainBench addresses this trade-off by reporting both the overall claim decision and the individual evidence-block outcomes. Consequently, rejection of a claim indicates only that the declared contract has not been satisfied; it does not imply that the underlying model, dataset, or partial result lacks scientific value. Preserving this distinction is essential if the framework is to encourage stronger experimental validation rather than simply assign negative labels.
+
+The next step for MouseBrainBench is not simply to increase model complexity, but to expand the evidence available for evaluation. Independent-animal structure--function replication, perturbation experiments capable of distinguishing competing mechanisms, and full-budget predictive baselines would substantially strengthen the validation contracts supported by MouseBrainBench. Such additions would enable the framework to evaluate progressively stronger scientific claims, moving from bounded observational associations towards intervention-supported mechanistic interpretations. Until such evidence becomes available, MouseBrainBench should be understood as a reproducible claim-aware validation framework for partial mouse-brain computational models. Its contribution is not to provide a digital model of the mouse brain, but to make explicit, executable, and auditable the relationship between the available evidence and the interpretations that can legitimately be derived from it.
+
+
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+This paper presented MouseBrainBench, a cross-resource benchmark for claim-aware validation of partial mouse-brain digital models. The work does not introduce the general principle that model credibility depends on intended use; that principle is established in the V\&V literature. Its contribution is to operationalise it for heterogeneous neurocomputational resources whose predictive, reproducibility, structural, and directional evidence cannot be treated as interchangeable.
+
+The benchmark combines predeclared evidence blocks, resource-specific controls, a diagnostic \ac{mis}, and a non-compensatory claim gate. The initial 108-run truth-known suite is extended by 1,200 additional synthetic runs. Continuous Gaussian calibration maps the transition from passage to withholding across observation noise, sample size, directional strength, and topology-candidate strength, while a structurally distinct stochastic state-space generator tests the same block semantics under different dynamics. No state-space incomplete mechanism is admitted in 324 runs, whereas 72 of 108 directed-chain runs pass and the remaining 36 are withheld only at the highest noise level because reproducibility fails. This describes a conservative operating boundary for truth-assisted criteria, not identification of unknown mechanisms or an optimal statistical classifier. \ac{vbn} preserves strong reproducibility while blocking unsupported topology and direction, and Static and Dynamic Sensorium preserve predictive evidence without promoting it to mechanism.
+
+The \ac{microns} experiment provides the positive benchmark case. A discovery-selected local structure--function endpoint remains positive in two non-overlapping internal hold-out windows from the same resource under the implemented distance- and degree-binned comparisons, with unit-cluster bootstrap stability analysis. Unquantified unmatched-stratum fallback and dyadic dependence prevent interpreting these contrasts as fully adjusted inferential evidence. The admissible interpretation is therefore an internally reproduced local observational association, not a causal mechanism, behavioural twin, or whole-brain digital twin.
+
+The present results support MouseBrainBench as an executable benchmark protocol rather than as a universal theory or calibrated statistical test of scientific validity. The continuous and second-generator experiments reduce dependence on a single synthetic construction, but the remaining validation boundary is external: independently implemented generators, preregistered thresholds, independent-animal replication, and genuinely interventional datasets are needed to estimate transferable error rates and test stronger claims. Those extensions are necessary to determine how far the benchmark generalises beyond the bounded regimes studied here.
+
+
+\section*{Information Sharing Statement}
+\label{sec:data-code-availability}
+\textbf{Software and derived results.} MouseBrainBench is hosted at \url{https://github.com/Fiutten/Mouse-brain}. The baseline software version is 0.6.0 (commit \href{https://github.com/Fiutten/Mouse-brain/commit/ff0aca9f7b7c9eddf201e1942240c7afdd5f0f8f}{\texttt{ff0aca9}}); the recovered CMPB calibration scripts, frozen 1,200-run records, corrected summary CSV, figures and verification report are preserved at commit \href{https://github.com/Fiutten/Mouse-brain/commit/93f4335086fd38a94ad7519758e2ffb89aeb1c55}{\texttt{93f4335}}, under \path{paper/cmpb_revision/}. Source files, acquisition scripts, configurations and instructions accompany these records. A separate archival DOI is not claimed. The repository revisions identify the software and analysis records used here; an archival release and explicit software licensing terms have not yet been established. This documentation follows FAIR data, software and reusable-model guidance \citep{wilkinson2016fair,barker2022fair4rs,patel2023fairbiors,sauro2026cure}.
+
+\textbf{Source data.} Allen Visual Behavior Neuropixels data are distributed through AllenSDK and the Allen Brain Observatory (\url{https://allensdk.readthedocs.io/en/latest/visual_behavior_neuropixels.html}). Static Sensorium data are distributed at \url{https://gin.g-node.org/cajal/Sensorium2022}; Dynamic Sensorium data and the official software are linked from \url{https://sensorium-competition.net/} and \url{https://github.com/ecker-lab/sensorium_2023}. The MICrONS public data and access instructions are available through \url{https://www.microns-explorer.org/cortical-mm3} and \url{https://tutorial.microns-explorer.org/}. The analysis used CAVE datastack \path{minnie65_public}, materialization 1507 and the functional table \path{digital_twin_properties_bcm_coreg_v4}, with offsets 0, 1000 and 2000. CAVE access requires a personal token and acceptance of service terms. Raw third-party data are not redistributed. The six historical MICrONS cohort exports are not included in the manuscript-source package; their exact reproduction and matching-support verification remain outstanding. The nominal matched-control contrasts and clustered stability summaries should be interpreted with the limitations described in Section~\ref{sec:discussion}.
+
+\section*{Acknowledgments}
+This work was funded by the Spanish Ministry of Science, Innovation and Universities (MICIU) under the PID programme through the XMIDAS project (PID2021-122640OB-I00).
+
+\section*{Statements and Declarations}
+\textbf{Funding.} XMIDAS project, PID2021-122640OB-I00, as stated above.
+
+\textbf{Competing interests.} The authors declare no known competing financial interests or personal relationships that could have appeared to influence this work.
+
+\textbf{Ethics approval and consent.} This study is a secondary analysis of public datasets and introduces no new animal experiments or research involving human participants. Ethical approvals, animal-care procedures and primary data-acquisition protocols correspond to the original studies. Consent to participate and consent for publication are not applicable to this secondary analysis.
+
+\textbf{Data and code availability.} See the Information Sharing Statement for access locations, versions, and limitations.
+
+\textbf{Author contributions.} Alberto Fern\'andez-Isabel: Conceptualisation, Methodology, Software, Investigation, Data curation, Writing--original draft, Writing--review and editing. Isaac Mart\'in de Diego: Validation, Formal analysis, Investigation, Writing--original draft, Writing--review and editing, Project administration. Rub\'en Fuentes-Fern\'andez: Methodology, Validation, Writing--original draft, Writing--review and editing.
+
+\textbf{AI-assisted editorial preparation.} ChatGPT (OpenAI) was used to assist with manuscript editing, source-format conversion and verification scripts during editorial preparation. The authors are responsible for reviewing the final text, code and reported results.
+
+\bibliographystyle{apacite}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,22 @@
+3 December 2026
+
+Dear Editors of Neuroinformatics,
+
+We wish to submit our manuscript entitled “MouseBrainBench: A cross-resource software benchmark for evaluating mouse-brain computational models” for consideration as a Software Original Article in Neuroinformatics.
+
+MouseBrainBench is a Python-based benchmark that integrates complementary evaluation workflows for public mouse-brain resources. Rather than ranking heterogeneous observations by a single predictive metric, the software reports prediction, reproducibility, topology-specific comparisons, directional diagnostics and local structure–function contrasts using resource-appropriate controls. Its purpose is to make these analyses reproducible and their interpretation explicit, not to propose a new neural simulator or causal discovery algorithm.
+
+The manuscript presents an initial 108-run synthetic suite and 1,200 additional verification runs, together with analyses of Allen Visual Behavior Neuropixels, Static and Dynamic Sensorium, and MICrONS. The expanded synthetic records have been reproduced at the recorded experimental conditions. The real-data cases illustrate the practical value of separating predictive and anatomical evidence, while the MICrONS analysis is restricted to an internally reproduced local observational association. We explicitly discuss the limitations of truth-assisted synthetic tests, control matching and shared-neuron dependencies. The source code, configurations and frozen calibration records are available in the MouseBrainBench repository (https://github.com/Fiutten/Mouse-brain); the manuscript provides access details and outstanding reproducibility limitations.
+
+We believe that the manuscript fits the journal's emphasis on computational tools, reproducible analyses and evaluation of neuroscience resources. We distinguish our software from predictive benchmarks and simulation engines by the complementary resource-specific analyses it implements, without claiming head-to-head superiority over those tools.
+
+For transparency, a related manuscript, “MouseClaimBench: Non-Compensatory Knowledge-Based Authorization of Scientific Claims with Evidence Integrity,” has been submitted to Knowledge and Information Systems. It addresses symbolic authorization, provenance and integrity of evidence packages. Selected historical numerical outputs from MouseBrainBench are reused there as retrospective inputs, not as independent new experimental evidence. The present submission focuses on the underlying numerical neurocomputational analyses and benchmark implementation; it does not introduce or evaluate the companion's symbolic authorization or integrity machinery. We are willing to provide the related manuscript to the editors for assessment of the distinction.
+
+Thank you for considering our work.
+
+Sincerely,
+Alberto Fernández-Isabel, PhD
+Corresponding author, on behalf of the authors
+Data Science Laboratory (DSLAB), CETINIA
+Rey Juan Carlos University, Madrid, Spain
+alberto.fernandez.isabel@urjc.es

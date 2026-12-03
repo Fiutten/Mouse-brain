@@ -1,0 +1,23 @@
+{
+  "base_commit": "93f4335086fd38a94ad7519758e2ffb89aeb1c55",
+  "format": "standard LaTeX article; publisher template not retrievable",
+  "abstract_words": 205,
+  "keywords": 6,
+  "pages": 27,
+  "figures": 3,
+  "tables": 9,
+  "bibliography_entries": 35,
+  "cited_keys": 35,
+  "bbl_entries": 35,
+  "undefined_cites": [],
+  "unused_bib": [],
+  "undefined_refs": [],
+  "duplicate_labels": 0,
+  "uncited_fig_table_labels": [],
+  "missing_graphics": [],
+  "overfull_boxes": 0,
+  "latex_warnings": [],
+  "bibtex_warning_count": 11,
+  "microns_raw_replay": "pending original cohort exports",
+  "new_experiments": 0
+}

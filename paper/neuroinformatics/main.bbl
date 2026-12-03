@@ -1,0 +1,1070 @@
+\begin{thebibliography}{}
+
+\bibitem [\protect \citeauthoryear {%
+{American Society of Mechanical Engineers}%
+}{%
+{American Society of Mechanical Engineers}%
+}{%
+{\protect \APACyear {2018}}%
+}]{%
+asme2018vv40}
+\APACinsertmetastar {%
+asme2018vv40}%
+\begin{APACrefauthors}%
+{American Society of Mechanical Engineers}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2018}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Assessing Credibility of Computational Modeling Through
+  Verification and Validation: Application to Medical Devices} {Assessing
+  credibility of computational modeling through verification and validation:
+  Application to medical devices}{\BBCQ}\ [\bibcomputersoftwaremanual].
+\newblock
+\APACaddressPublisher{New York, NY}{}.
+\newblock
+\APACrefnote{ASME V\&V 40-2018}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Barker%
+\ \protect \BOthers {.}}{%
+Barker%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2022}}%
+}]{%
+barker2022fair4rs}
+\APACinsertmetastar {%
+barker2022fair4rs}%
+\begin{APACrefauthors}%
+Barker, M.%
+, Chue~Hong, N\BPBI P.%
+, Katz, D\BPBI S.%
+, Lamprecht, A\BHBI L.%
+, Martinez-Ortiz, C.%
+, Psomopoulos, F.%
+\BDBL {}Honeyman, T.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Introducing the FAIR Principles for research software}
+  {Introducing the fair principles for research software}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Scientific Data}{9}{}{622}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41597-022-01710-x} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Billeh%
+\ \protect \BOthers {.}}{%
+Billeh%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2020}}%
+}]{%
+billeh2020v1}
+\APACinsertmetastar {%
+billeh2020v1}%
+\begin{APACrefauthors}%
+Billeh, Y\BPBI N.%
+, Cai, B.%
+, Gratiy, S\BPBI L.%
+, Dai, K.%
+, Iyer, R.%
+\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Systematic integration of structural and functional data
+  into multi-scale models of mouse primary visual cortex} {Systematic
+  integration of structural and functional data into multi-scale models of
+  mouse primary visual cortex}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Neuron}{106}{3}{388--403.e18}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.neuron.2020.01.040} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Bock%
+, Lee%
+, Kerlin%
+\BCBL {}\ \protect \BOthers {.}}{%
+Bock%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2011}}%
+}]{%
+bock2011network}
+\APACinsertmetastar {%
+bock2011network}%
+\begin{APACrefauthors}%
+Bock, D\BPBI D.%
+, Lee, W\BHBI C\BPBI A.%
+, Kerlin, A\BPBI M.%
+\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2011}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Network anatomy and in vivo physiology of visual
+  cortical neurons} {Network anatomy and in vivo physiology of visual cortical
+  neurons}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature}{471}{}{177--182}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/nature09802} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Braakman%
+, Pathmanathan%
+\BCBL {}\ \BBA {} Moore%
+}{%
+Braakman%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2022}}%
+}]{%
+braakman2021systems}
+\APACinsertmetastar {%
+braakman2021systems}%
+\begin{APACrefauthors}%
+Braakman, S.%
+, Pathmanathan, P.%
+\BCBL {}\ \BBA {} Moore, H.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Evaluation framework for systems models} {Evaluation
+  framework for systems models}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{CPT: Pharmacometrics \& Systems
+  Pharmacology}{11}{3}{264--289}.
+\newblock
+\begin{APACrefDOI} \doi{10.1002/psp4.12755} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Dai%
+\ \protect \BOthers {.}}{%
+Dai%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2020}}%
+}]{%
+dai2020bmtk}
+\APACinsertmetastar {%
+dai2020bmtk}%
+\begin{APACrefauthors}%
+Dai, K.%
+, Gratiy, S\BPBI L.%
+, Billeh, Y\BPBI N.%
+, Xu, R.%
+, Cai, B.%
+, Cain, N.%
+\BDBL {}Arkhipov, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{Brain Modeling ToolKit}: an open source software suite
+  for multiscale modeling of brain circuits} {{Brain Modeling ToolKit}: an open
+  source software suite for multiscale modeling of brain circuits}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{PLOS Computational Biology}{16}{11}{e1008386}.
+\newblock
+\begin{APACrefDOI} \doi{10.1371/journal.pcbi.1008386} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Ding%
+, Fahey%
+, Papadopoulos%
+\BCBL {}\ \protect \BOthers {.}}{%
+Ding%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2025}}%
+}]{%
+ding2025wiring}
+\APACinsertmetastar {%
+ding2025wiring}%
+\begin{APACrefauthors}%
+Ding, Z.%
+, Fahey, P\BPBI G.%
+, Papadopoulos, S.%
+\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Functional connectomics reveals general wiring rule in
+  mouse visual cortex} {Functional connectomics reveals general wiring rule in
+  mouse visual cortex}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature}{640}{}{459--469}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41586-025-08840-3} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Dorkenwald%
+, Schneider-Mizell%
+, Brittain%
+\BCBL {}\ \protect \BOthers {.}}{%
+Dorkenwald%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2025}}%
+}]{%
+dorkenwald2025cave}
+\APACinsertmetastar {%
+dorkenwald2025cave}%
+\begin{APACrefauthors}%
+Dorkenwald, S.%
+, Schneider-Mizell, C\BPBI M.%
+, Brittain, D.%
+\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{CAVE}: Connectome Annotation Versioning Engine}
+  {{CAVE}: Connectome annotation versioning engine}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature Methods}{22}{}{1112--1120}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41592-024-02426-z} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Fitzpatrick%
+\ \BBA {} Stefan%
+}{%
+Fitzpatrick%
+\ \BBA {} Stefan%
+}{%
+{\protect \APACyear {2022}}%
+}]{%
+fitzpatrick2022validation}
+\APACinsertmetastar {%
+fitzpatrick2022validation}%
+\begin{APACrefauthors}%
+Fitzpatrick, R.%
+\BCBT {}\ \BBA {} Stefan, M\BPBI I.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Validation Through Collaboration: Encouraging Team
+  Efforts to Ensure Internal and External Validity of Computational Models of
+  Biochemical Pathways} {Validation through collaboration: Encouraging team
+  efforts to ensure internal and external validity of computational models of
+  biochemical pathways}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Neuroinformatics}{20}{}{277--284}.
+\newblock
+\begin{APACrefDOI} \doi{10.1007/s12021-022-09584-5} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Fuller%
+, Fan%
+, Day%
+\BCBL {}\ \BBA {} Barlow%
+}{%
+Fuller%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2020}}%
+}]{%
+fuller2020digitaltwin}
+\APACinsertmetastar {%
+fuller2020digitaltwin}%
+\begin{APACrefauthors}%
+Fuller, A.%
+, Fan, Z.%
+, Day, C.%
+\BCBL {}\ \BBA {} Barlow, C.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Digital Twin: Enabling Technologies, Challenges and Open
+  Research} {Digital twin: Enabling technologies, challenges and open
+  research}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{IEEE Access}{8}{}{108952--108971}.
+\newblock
+\begin{APACrefDOI} \doi{10.1109/ACCESS.2020.2998358} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Gebru%
+\ \protect \BOthers {.}}{%
+Gebru%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2021}}%
+}]{%
+gebru2021datasheets}
+\APACinsertmetastar {%
+gebru2021datasheets}%
+\begin{APACrefauthors}%
+Gebru, T.%
+, Morgenstern, J.%
+, Vecchione, B.%
+, Vaughan, J\BPBI W.%
+, Wallach, H.%
+, Daum\'e~III, H.%
+\BCBL {}\ \BBA {} Crawford, K.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2021}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Datasheets for Datasets} {Datasheets for
+  datasets}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Communications of the ACM}{64}{12}{86--92}.
+\newblock
+\begin{APACrefDOI} \doi{10.1145/3458723} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Jones%
+, Snider%
+, Nassehi%
+, Yon%
+\BCBL {}\ \BBA {} Hicks%
+}{%
+Jones%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2020}}%
+}]{%
+jones2020digitaltwin}
+\APACinsertmetastar {%
+jones2020digitaltwin}%
+\begin{APACrefauthors}%
+Jones, D.%
+, Snider, C.%
+, Nassehi, A.%
+, Yon, J.%
+\BCBL {}\ \BBA {} Hicks, B.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Characterising the Digital Twin: A systematic literature
+  review} {Characterising the digital twin: A systematic literature
+  review}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{CIRP Journal of Manufacturing Science and
+  Technology}{29}{}{36--52}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.cirpj.2020.02.002} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Knox%
+\ \protect \BOthers {.}}{%
+Knox%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2019}}%
+}]{%
+knox2019connectome}
+\APACinsertmetastar {%
+knox2019connectome}%
+\begin{APACrefauthors}%
+Knox, J\BPBI E.%
+, Harris, K\BPBI D.%
+, Graddis, N.%
+, Whitesell, J\BPBI D.%
+, Zeng, H.%
+, Harris, J\BPBI A.%
+\BDBL {}Mihalas, S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2019}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {High-resolution data-driven model of the mouse
+  connectome} {High-resolution data-driven model of the mouse
+  connectome}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Network Neuroscience}{3}{1}{217--236}.
+\newblock
+\begin{APACrefDOI} \doi{10.1162/netn_a_00066} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Liscai%
+, Luconi%
+, Marin~Vargas%
+\BCBL {}\ \BBA {} Sanzeni%
+}{%
+Liscai%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2025}}%
+}]{%
+liscai2025population}
+\APACinsertmetastar {%
+liscai2025population}%
+\begin{APACrefauthors}%
+Liscai, D.%
+, Luconi, E.%
+, Marin~Vargas, A.%
+\BCBL {}\ \BBA {} Sanzeni, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Beyond single neurons: population response geometry in
+  digital twins of mouse visual cortex} {Beyond single neurons: population
+  response geometry in digital twins of mouse visual cortex}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Statistical Mechanics: Theory and
+  Experiment}{2025}{9}{094003}.
+\newblock
+\begin{APACrefDOI} \doi{10.1088/1742-5468/adde43} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Melozzi%
+, Woodman%
+, Jirsa%
+\BCBL {}\ \BBA {} Bernard%
+}{%
+Melozzi%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2017}}%
+}]{%
+melozzi2017virtualmouse}
+\APACinsertmetastar {%
+melozzi2017virtualmouse}%
+\begin{APACrefauthors}%
+Melozzi, F.%
+, Woodman, M\BPBI M.%
+, Jirsa, V\BPBI K.%
+\BCBL {}\ \BBA {} Bernard, C.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2017}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The {Virtual Mouse Brain}: A computational
+  neuroinformatics platform to study whole mouse brain dynamics} {The {Virtual
+  Mouse Brain}: A computational neuroinformatics platform to study whole mouse
+  brain dynamics}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{eNeuro}{4}{3}{ENEURO.0111-17.2017}.
+\newblock
+\begin{APACrefDOI} \doi{10.1523/ENEURO.0111-17.2017} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Mitchell%
+\ \protect \BOthers {.}}{%
+Mitchell%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2019}}%
+}]{%
+mitchell2019modelcards}
+\APACinsertmetastar {%
+mitchell2019modelcards}%
+\begin{APACrefauthors}%
+Mitchell, M.%
+, Wu, S.%
+, Zaldivar, A.%
+, Barnes, P.%
+, Vasserman, L.%
+, Hutchinson, B.%
+\BDBL {}Gebru, T.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2019}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Model Cards for Model Reporting} {Model cards for model
+  reporting}.{\BBCQ}
+\newblock
+\BIn{} \APACrefbtitle {Proceedings of the Conference on Fairness,
+  Accountability, and Transparency} {Proceedings of the conference on fairness,
+  accountability, and transparency}\ (\BPGS\ 220--229).
+\newblock
+\begin{APACrefDOI} \doi{10.1145/3287560.3287596} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Oberkampf%
+\ \BBA {} Roy%
+}{%
+Oberkampf%
+\ \BBA {} Roy%
+}{%
+{\protect \APACyear {2010}}%
+}]{%
+oberkampf2010verification}
+\APACinsertmetastar {%
+oberkampf2010verification}%
+\begin{APACrefauthors}%
+Oberkampf, W\BPBI L.%
+\BCBT {}\ \BBA {} Roy, C\BPBI J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYear{2010}.
+\newblock
+\APACrefbtitle {Verification and Validation in Scientific Computing}
+  {Verification and validation in scientific computing}.
+\newblock
+\APACaddressPublisher{}{Cambridge University Press}.
+\newblock
+\begin{APACrefDOI} \doi{10.1017/CBO9780511760396} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Oh%
+\ \protect \BOthers {.}}{%
+Oh%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2014}}%
+}]{%
+oh2014mesoscale}
+\APACinsertmetastar {%
+oh2014mesoscale}%
+\begin{APACrefauthors}%
+Oh, S\BPBI W.%
+, Harris, J\BPBI A.%
+, Ng, L.%
+, Winslow, B.%
+, Cain, N.%
+\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2014}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A mesoscale connectome of the mouse brain} {A mesoscale
+  connectome of the mouse brain}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature}{508}{}{207--214}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/nature13186} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Patel%
+\ \protect \BOthers {.}}{%
+Patel%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2023}}%
+}]{%
+patel2023fairbiors}
+\APACinsertmetastar {%
+patel2023fairbiors}%
+\begin{APACrefauthors}%
+Patel, B.%
+\BCBT {}\ \BOthersPeriod {.}
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Making biomedical research software {FAIR}: actionable
+  step-by-step guidelines with a user-support tool} {Making biomedical research
+  software {FAIR}: actionable step-by-step guidelines with a user-support
+  tool}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Scientific Data}{10}{}{557}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41597-023-02463-x} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Pineau%
+\ \protect \BOthers {.}}{%
+Pineau%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2021}}%
+}]{%
+pineau2021reproducibility}
+\APACinsertmetastar {%
+pineau2021reproducibility}%
+\begin{APACrefauthors}%
+Pineau, J.%
+, Vincent-Lamarre, P.%
+, Sinha, K.%
+, Larivi\`ere, V.%
+, Beygelzimer, A.%
+, d'Alch\'e Buc, F.%
+\BDBL {}Larochelle, H.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2021}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Improving Reproducibility in Machine Learning Research:
+  A Report from the {NeurIPS} 2019 Reproducibility Program} {Improving
+  reproducibility in machine learning research: A report from the {NeurIPS}
+  2019 reproducibility program}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Machine Learning Research}{22}{164}{1--20}.
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Rasheed%
+, San%
+\BCBL {}\ \BBA {} Kvamsdal%
+}{%
+Rasheed%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2020}}%
+}]{%
+rasheed2020digitaltwin}
+\APACinsertmetastar {%
+rasheed2020digitaltwin}%
+\begin{APACrefauthors}%
+Rasheed, A.%
+, San, O.%
+\BCBL {}\ \BBA {} Kvamsdal, T.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Digital Twin: Values, Challenges and Enablers From a
+  Modeling Perspective} {Digital twin: Values, challenges and enablers from a
+  modeling perspective}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{IEEE Access}{8}{}{21980--22012}.
+\newblock
+\begin{APACrefDOI} \doi{10.1109/ACCESS.2020.2970143} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Riedmaier%
+, Danquah%
+, Schick%
+\BCBL {}\ \BBA {} Diermeyer%
+}{%
+Riedmaier%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2021}}%
+}]{%
+riedmaier2021vvuq}
+\APACinsertmetastar {%
+riedmaier2021vvuq}%
+\begin{APACrefauthors}%
+Riedmaier, S.%
+, Danquah, B.%
+, Schick, B.%
+\BCBL {}\ \BBA {} Diermeyer, F.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2021}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Unified Framework and Survey for Model Verification,
+  Validation and Uncertainty Quantification} {Unified framework and survey for
+  model verification, validation and uncertainty quantification}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Archives of Computational Methods in
+  Engineering}{28}{}{2655--2688}.
+\newblock
+\begin{APACrefDOI} \doi{10.1007/s11831-020-09473-7} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Sanz~Leon%
+\ \protect \BOthers {.}}{%
+Sanz~Leon%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2013}}%
+}]{%
+tvb2013}
+\APACinsertmetastar {%
+tvb2013}%
+\begin{APACrefauthors}%
+Sanz~Leon, P.%
+, Knock, S\BPBI A.%
+, Woodman, M\BPBI M.%
+, Domide, L.%
+, Mersmann, J.%
+, McIntosh, A\BPBI R.%
+\BCBL {}\ \BBA {} Jirsa, V.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2013}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The {Virtual Brain}: a simulator of primate brain
+  network dynamics} {The {Virtual Brain}: a simulator of primate brain network
+  dynamics}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Frontiers in Neuroinformatics}{7}{}{10}.
+\newblock
+\begin{APACrefDOI} \doi{10.3389/fninf.2013.00010} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Sargent%
+}{%
+Sargent%
+}{%
+{\protect \APACyear {2013}}%
+}]{%
+sargent2013verification}
+\APACinsertmetastar {%
+sargent2013verification}%
+\begin{APACrefauthors}%
+Sargent, R\BPBI G.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2013}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Verification and Validation of Simulation Models}
+  {Verification and validation of simulation models}.{\BBCQ}
+\newblock
+\BIn{} \APACrefbtitle {Proceedings of the 2013 Winter Simulation Conference}
+  {Proceedings of the 2013 winter simulation conference}\ (\BPGS\ 321--327).
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Sauro%
+\ \protect \BOthers {.}}{%
+Sauro%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2026}}%
+}]{%
+sauro2026cure}
+\APACinsertmetastar {%
+sauro2026cure}%
+\begin{APACrefauthors}%
+Sauro, H\BPBI M.%
+\BCBT {}\ \BOthersPeriod {.}
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {From {FAIR} to {CURE}: guidelines for computational
+  models of biological systems} {From {FAIR} to {CURE}: guidelines for
+  computational models of biological systems}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{npj Systems Biology and Applications}{12}{}{77}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41540-026-00651-0} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Shao%
+, Hightower%
+\BCBL {}\ \BBA {} Schindel%
+}{%
+Shao%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2023}}%
+}]{%
+shao2022credibility}
+\APACinsertmetastar {%
+shao2022credibility}%
+\begin{APACrefauthors}%
+Shao, G.%
+, Hightower, J.%
+\BCBL {}\ \BBA {} Schindel, W.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Credibility Consideration for Digital Twins in
+  Manufacturing} {Credibility consideration for digital twins in
+  manufacturing}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Manufacturing Letters}{35}{}{24--28}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.mfglet.2022.11.009} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Siegle%
+\ \protect \BOthers {.}}{%
+Siegle%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2021}}%
+}]{%
+siegle2021survey}
+\APACinsertmetastar {%
+siegle2021survey}%
+\begin{APACrefauthors}%
+Siegle, J\BPBI H.%
+, Jia, X.%
+, Durand, S.%
+, Gale, S.%
+, Bennett, C.%
+, Graddis, N.%
+\BDBL {}Koch, C.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2021}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Survey of spiking in the mouse visual system reveals
+  functional hierarchy} {Survey of spiking in the mouse visual system reveals
+  functional hierarchy}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature}{592}{7852}{86--92}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41586-020-03171-x} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+{The MICrONS Consortium}%
+}{%
+{The MICrONS Consortium}%
+}{%
+{\protect \APACyear {2025}}%
+}]{%
+bae2025microns}
+\APACinsertmetastar {%
+bae2025microns}%
+\begin{APACrefauthors}%
+{The MICrONS Consortium}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Functional connectomics spanning multiple areas of mouse
+  visual cortex} {Functional connectomics spanning multiple areas of mouse
+  visual cortex}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature}{640}{}{435--447}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41586-025-08790-w} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Tohka%
+, Bellec%
+, Grova%
+\BCBL {}\ \BBA {} Reilhac%
+}{%
+Tohka%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2016}}%
+}]{%
+tohka2016validation}
+\APACinsertmetastar {%
+tohka2016validation}%
+\begin{APACrefauthors}%
+Tohka, J.%
+, Bellec, P.%
+, Grova, C.%
+\BCBL {}\ \BBA {} Reilhac, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Simulation and Validation in Brain Image Analysis}
+  {Simulation and validation in brain image analysis}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Computational Intelligence and
+  Neuroscience}{2016}{}{1041058}.
+\newblock
+\begin{APACrefDOI} \doi{10.1155/2016/1041058} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Turishcheva%
+\ \protect \BOthers {.}}{%
+Turishcheva%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2024}}%
+}]{%
+turishcheva2024retrospective}
+\APACinsertmetastar {%
+turishcheva2024retrospective}%
+\begin{APACrefauthors}%
+Turishcheva, P.%
+, Fahey, P\BPBI G.%
+, Vystr\v{c}ilov\'a, M.%
+, Hansel, L.%
+, Froebe, R.%
+, Ponder, K.%
+\BDBL {}Ecker, A\BPBI S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Retrospective for the {Dynamic Sensorium Competition}
+  for predicting large-scale mouse primary visual cortex activity from videos}
+  {Retrospective for the {Dynamic Sensorium Competition} for predicting
+  large-scale mouse primary visual cortex activity from videos}.{\BBCQ}
+\newblock
+\BIn{} \APACrefbtitle {Advances in Neural Information Processing Systems}
+  {Advances in neural information processing systems}\ (\BVOL~37).
+\newblock
+\begin{APACrefURL}
+  \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/d758d7c0a88d741c8ca4637579c9df87-Abstract-Datasets_and_Benchmarks_Track.html}
+  \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+E\BPBI Y.~Wang%
+\ \protect \BOthers {.}}{%
+E\BPBI Y.~Wang%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2025}}%
+}]{%
+wang2025foundation}
+\APACinsertmetastar {%
+wang2025foundation}%
+\begin{APACrefauthors}%
+Wang, E\BPBI Y.%
+\BCBT {}\ \BOthersPeriod {.}
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Foundation model of neural activity predicts response to
+  new stimulus types} {Foundation model of neural activity predicts response to
+  new stimulus types}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature}{640}{}{470--477}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41586-025-08829-y} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Q.~Wang%
+, Ding%
+, Li%
+, Royall%
+\BCBL {}\ \protect \BOthers {.}}{%
+Q.~Wang%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2020}}%
+}]{%
+wang2020ccf}
+\APACinsertmetastar {%
+wang2020ccf}%
+\begin{APACrefauthors}%
+Wang, Q.%
+, Ding, S\BHBI L.%
+, Li, Y.%
+, Royall, J.%
+\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The {Allen Mouse Brain Common Coordinate Framework}: A
+  3D Reference Atlas} {The {Allen Mouse Brain Common Coordinate Framework}: A
+  3d reference atlas}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Cell}{181}{4}{936--953.e20}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.cell.2020.04.007} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Wilkinson%
+\ \protect \BOthers {.}}{%
+Wilkinson%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2016}}%
+}]{%
+wilkinson2016fair}
+\APACinsertmetastar {%
+wilkinson2016fair}%
+\begin{APACrefauthors}%
+Wilkinson, M\BPBI D.%
+, Dumontier, M.%
+, Aalbersberg, I\BPBI J.%
+, Appleton, G.%
+, Axton, M.%
+\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The {FAIR} Guiding Principles for scientific data
+  management and stewardship} {The {FAIR} guiding principles for scientific
+  data management and stewardship}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Scientific Data}{3}{}{160018}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/sdata.2016.18} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Willeke%
+\ \protect \BOthers {.}}{%
+Willeke%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2023}}%
+}]{%
+willeke2023retrospective}
+\APACinsertmetastar {%
+willeke2023retrospective}%
+\begin{APACrefauthors}%
+Willeke, K\BPBI F.%
+, Fahey, P\BPBI G.%
+, Bashiri, M.%
+, Hansel, L.%
+, Blessing, C.%
+\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Retrospective on the SENSORIUM 2022 competition}
+  {Retrospective on the sensorium 2022 competition}.{\BBCQ}
+\newblock
+\BIn{} \APACrefbtitle {NeurIPS 2022 Competition Track} {Neurips 2022
+  competition track}\ (\BPGS\ 314--333).
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Xiong%
+\ \protect \BOthers {.}}{%
+Xiong%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2023}}%
+}]{%
+xiong2023dtb}
+\APACinsertmetastar {%
+xiong2023dtb}%
+\begin{APACrefauthors}%
+Xiong, H.%
+, Chu, C.%
+, Fan, L.%
+, Song, M.%
+, Zhang, J.%
+, Ma, Y.%
+\BDBL {}Jiang, T.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The {Digital Twin Brain}: A Bridge between Biological
+  and Artificial Intelligence} {The {Digital Twin Brain}: A bridge between
+  biological and artificial intelligence}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Intelligent Computing}{2}{}{0055}.
+\newblock
+\begin{APACrefDOI} \doi{10.34133/icomputing.0055} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
+
+\end{thebibliography}
